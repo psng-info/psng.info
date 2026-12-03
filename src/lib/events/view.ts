@@ -45,13 +45,18 @@ export function cardAction(e: SiteEvent, locale: Locale, c: Copy, ref: Date): Ca
 
 type ImageLike = SiteEvent["cover"] extends infer T ? (T extends { src: infer S } ? S : never) : never;
 
+/** Von scripts/og-images.mjs erzeugte Bilder, je Event-Ordner eines. */
+const generatedSocial = import.meta.glob("/src/content/events/*/social-generated.jpg", { eager: true, import: "default" }) as Record<string, ImageLike>;
+
 /**
  * Vorschaubild für geteilte Links. Das eigens gestaltete zuerst, dann das
- * Motiv, dann echte Fotos oder das Video-Standbild. Ohne all das greift das
+ * erzeugte (Sprecherfoto und Titel), dann das Motiv, dann echte Fotos oder das Video-Standbild. Ohne all das greift das
  * allgemeine Bild der Seite (im Layout).
  */
 export function socialImageOf(e: SiteEvent, locale: Locale): { src: ImageLike; alt: string } | undefined {
   if (e.socialImage) return { src: e.socialImage.src, alt: pick(e.socialImage.alt, locale) };
+  const generated = generatedSocial[`/src/content/events/${e.slug}/social-generated.jpg`];
+  if (generated) return { src: generated, alt: [pick(e.title, locale), e.speaker].filter(Boolean).join(", ") };
   if (e.cover) return { src: e.cover.src, alt: pick(e.cover.alt, locale) };
   const photo = e.photos?.[0];
   if (photo) return { src: photo.src, alt: pick(photo.alt, locale) ?? pick(e.title, locale) };
