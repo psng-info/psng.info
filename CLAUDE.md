@@ -22,3 +22,7 @@ Details:
 - Kein Sprecherfoto vorhanden: nicht raten und kein Foto aus dem Web nehmen. Titelbild erzeugen und in der Antwort kurz erwähnen, dass das Foto fehlt.
 - Ändert sich Titel oder Datum später, wird das Bild neu erzeugt (`npm run og -- <slug>`), sonst steht Veraltetes im Link.
 - Schriften liegen als TTF in `scripts/og-fonts/`, das Layout in `scripts/og-images.mjs`. Design (Farben, Schriften) folgt `DESIGN.md`.
+
+## Allgemeines Vorschaubild der Seite
+
+`public/og-image.jpg` (Fallback für alle Seiten ohne eigenes Bild) wird mit `npm run og:site` aus `scripts/og-site.mjs` erzeugt. Ändert sich die Hero-Überschrift der Startseite (`hero` in `src/i18n/copy.ts`) oder das Logo, passe das Skript an und erzeuge das Bild neu. Im selben Commit mitpushen.

@@ -12,6 +12,7 @@
     "test:watch": "vitest",
     "check": "astro check",
     "og": "node scripts/og-images.mjs",
+    "og:site": "node scripts/og-site.mjs",
     "astro": "astro"
   },
   "dependencies": {
