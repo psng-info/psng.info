@@ -15,6 +15,14 @@ export function columnLabel(column: EventColumn, c: Copy): string {
   return column === "vortraege" ? c.events.columnsSingular.talks : c.events.columnsSingular.community;
 }
 
+/**
+ * Der Spaltenchip („Vortrag“) entfällt, wenn schon „Gastvortrag“ oder
+ * „Studierendenvortrag“ dabeisteht, weil der speziellere Chip dasselbe sagt.
+ */
+export function showColumnChip(e: Pick<SiteEvent, "column" | "speakerType">): boolean {
+  return !(e.column === "vortraege" && e.speakerType);
+}
+
 export interface CardAction {
   href: string;
   label: string;

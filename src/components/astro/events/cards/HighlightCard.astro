@@ -9,7 +9,7 @@ import { formatEventDateRange } from "@/lib/events/format";
 import { eventPath } from "@/lib/events/paths";
 import { hasPage } from "@/lib/events/schedule";
 import type { SiteEvent } from "@/lib/events/types";
-import { columnLabel } from "@/lib/events/view";
+import { columnLabel, showColumnChip } from "@/lib/events/view";
 import { getYouTubeEmbedUrl } from "@/lib/youtube";
 import PartnerChip from "../PartnerChip.astro";
 import CardHead from "./CardHead.astro";
@@ -76,7 +76,7 @@ const link = page ? "font-medium text-muted-foreground hover:text-primary" : "fo
     }
     <div class="space-y-3">
       <CardHead date={formatEventDateRange(e, locale)}>
-        <span class="chip">{columnLabel(e.column, c)}</span>
+        {showColumnChip(e) && <span class="chip">{columnLabel(e.column, c)}</span>}
         {
           e.speakerType && (
             <span class="chip-accent">

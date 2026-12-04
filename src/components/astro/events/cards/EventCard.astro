@@ -11,7 +11,7 @@ import { formatEventDateRange, formatEventTime } from "@/lib/events/format";
 import { eventPath } from "@/lib/events/paths";
 import { canRegister, hasPage } from "@/lib/events/schedule";
 import type { SiteEvent } from "@/lib/events/types";
-import { columnLabel, registerHref } from "@/lib/events/view";
+import { columnLabel, registerHref, showColumnChip } from "@/lib/events/view";
 import PartnerChip from "../PartnerChip.astro";
 import CardHead from "./CardHead.astro";
 import LanguageNote from "./LanguageNote.astro";
@@ -64,7 +64,7 @@ const moreLink = page ? "text-sm font-medium text-muted-foreground hover:text-pr
   }
   <div class="p-5 sm:p-6">
     <CardHead date={`${formatEventDateRange(e, locale)}, ${formatEventTime(e, locale)}`} class="mb-3">
-      <span class="chip">{columnLabel(e.column, c)}</span>
+      {showColumnChip(e) && <span class="chip">{columnLabel(e.column, c)}</span>}
       {
         e.highlightBadge && (
           <span class="chip-accent">{pick(e.highlightBadge, locale)}</span>
