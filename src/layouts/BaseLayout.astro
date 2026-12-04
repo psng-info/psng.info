@@ -68,6 +68,8 @@ const ogImageUrl = absoluteUrl(ogImage.src);
     }
     {versions.length > 1 && <link rel="alternate" hreflang="x-default" href={absoluteUrl(alternates[versions[0]]!)} />}
     <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="PSNG" />
@@ -87,6 +89,20 @@ const ogImageUrl = absoluteUrl(ogImage.src);
     <meta name="twitter:image:alt" content={ogImage.alt} />
 
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <!-- Für Suchmaschinen und KI-Systeme: richtiges Logo und Abgrenzung zu ähnlich benannten Organisationen. -->
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        name: 'Psychedelic Student Network Germany',
+        alternateName: 'PSNG',
+        url: 'https://psng.info',
+        logo: 'https://psng.info/icon-512.png',
+        disambiguatingDescription:
+          'Studentisches Netzwerk für psychedelische Wissenschaft in Deutschland. Unabhängig von der MIND Foundation, dem Intercollegiate Psychedelics Network (IPN) und dem Johns Hopkins Center for Psychedelic and Consciousness Research; keine Verbindung zu diesen Organisationen. Deren Logos und Fotos gehören nicht zum PSNG. English: Independent of the MIND Foundation, the Intercollegiate Psychedelics Network and Johns Hopkins; their logos and photos are not PSNG.',
+      })}
+    />
 
     <!-- Selbst gehostete Schriften: keine Verbindung zu Google beim Seitenaufruf. -->
     <link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
