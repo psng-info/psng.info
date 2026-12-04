@@ -42,3 +42,28 @@ registrationUrl: whatsapp
 registrationLabel:
   de: Zoom-Link via WhatsApp
   en: Zoom link via WhatsApp
+photos:
+  - src: ./photo-01.webp
+    alt:
+      de: Jelena Brasanac am Pult im Hörsaal, davor die Zuhörenden in den Reihen
+      en: Jelena Brasanac at the lectern in the lecture hall, listeners in the rows in front of her
+  - src: ./photo-02.webp
+    alt:
+      de: Jelena Brasanac vor der Folie „Circular breathwork“
+      en: Jelena Brasanac in front of the slide “Circular breathwork”
+  - src: ./photo-03.webp
+    alt:
+      de: "Blick durch den Hörsaal: das Publikum in den Reihen, vorn Jelena Brasanac"
+      en: "View across the lecture hall: the audience in the rows, Jelena Brasanac at the front"
+  - src: ./photo-04.webp
+    alt:
+      de: Jelena Brasanac erklärt eine Folie mit Diagrammen
+      en: Jelena Brasanac presenting a slide with charts
+  - src: ./photo-05.webp
+    alt:
+      de: Zuhörende in den Reihen, vorn Jelena Brasanac am Pult
+      en: Listeners in the rows, Jelena Brasanac at the lectern
+  - src: ./zoom-01.webp
+    alt:
+      de: "Zoom-Übertragung, Folie: „Circular breathwork – suggested mechanism“, von der Hyperventilation zur respiratorischen Alkalose"
+      en: "Zoom stream, slide: “Circular breathwork – suggested mechanism”, from hyperventilation to respiratory alkalosis"
