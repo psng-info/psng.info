@@ -122,6 +122,8 @@ const events = defineCollection({
 
         /** Motiv über einer kommenden Karte; nach dem Termin weicht es echten Fotos. */
         cover: z.object({ src: image(), alt: localized }).optional(),
+        /** Flyer, ungekürzt auf der Eventseite. */
+        flyer: z.object({ src: image(), alt: localized }).optional(),
         /** Vorschaubild für geteilte Links, 1200 × 630. */
         socialImage: z.object({ src: image(), alt: localized }).optional(),
 

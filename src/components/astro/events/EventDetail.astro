@@ -318,6 +318,17 @@ const textLink = "inline-flex items-center gap-1 text-sm font-medium text-primar
       }
 
       {
+        e.flyer && (
+          <section>
+            <h2 class={h2}>{p.flyer}</h2>
+            <a href={img(e.flyer.src).src} target="_blank" rel="noopener" class="block max-w-md overflow-hidden rounded-xl border border-border">
+              <Image src={img(e.flyer.src)} alt={pick(e.flyer.alt, locale)} widths={[480, 960]} sizes="(min-width: 768px) 448px, 100vw" class="h-auto w-full" />
+            </a>
+          </section>
+        )
+      }
+
+      {
         children.length > 0 && (
           <section>
             <h2 class={h2}>{p.talksThatEvening}</h2>
