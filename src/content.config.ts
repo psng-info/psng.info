@@ -122,6 +122,14 @@ const events = defineCollection({
 
         /** Motiv über einer kommenden Karte; nach dem Termin weicht es echten Fotos. */
         cover: z.object({ src: image(), alt: localized }).optional(),
+        /** Eindrücke aus früheren Events, auch bei kommenden Events sichtbar (Social Proof). */
+        impressions: z
+          .object({
+            title: localized,
+            text: localized.optional(),
+            photos: z.array(z.object({ src: image(), alt: localized })).min(1),
+          })
+          .optional(),
         /** Flyer, ungekürzt auf der Eventseite. */
         flyer: z.object({ src: image(), alt: localized }).optional(),
         /** Vorschaubild für geteilte Links, 1200 × 630. */

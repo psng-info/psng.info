@@ -21,8 +21,8 @@ location:
   en: Berlin (probably at HU, room to follow) and online
 language: de
 description:
-  de: "Wir sind Studierende aus ganz Deutschland, die sich wissenschaftlich mit Psychedelika beschäftigen. Zum Start ins neue Jahr öffnen wir die Tür: Wir erzählen, wer wir sind und woran wir arbeiten, ihr lernt die Leute hinter dem PSNG kennen und könnt in Ruhe Fragen stellen. Vor allem zeigen wir euch, wo ihr einsteigen könnt, in einer Lokalgruppe, in einem Projekt oder mit einer eigenen Idee. In Berlin treffen wir uns vor Ort, alle anderen sind online dabei. Vorkenntnisse braucht ihr keine."
-  en: "We are students from across Germany working on psychedelics from a scientific angle. To kick off the new year, we are opening the door: we tell you who we are and what we work on, you meet the people behind the PSNG and can ask whatever you like. Above all, we show you where you can jump in, in a local group, in a project or with an idea of your own. In Berlin we meet in person, everyone else joins online. No prior knowledge needed."
+  de: "Du suchst Leute, mit denen du über Psychedelika-Forschung reden kannst? Beim Tag der offenen Tür triffst du sie. Wir sind Studierende aus ganz Deutschland, die sich wissenschaftlich mit Psychedelika beschäftigen, und zum Start ins neue Jahr öffnen wir die Tür.\n\nDu erfährst, was wir machen: von der Vortragsreihe mit Forschenden über die Gruppen an den Hochschulen bis zu Treffen wie dem Abend in Berlin. Du lernst die Leute hinter dem PSNG kennen und kannst alles fragen, was du schon immer wissen wolltest.\n\nVor allem zeigen wir dir, wo du einsteigen kannst: in einer Gruppe in deiner Stadt, in einem unserer Projekte oder mit einer eigenen Idee. Vorkenntnisse brauchst du keine, Neugier reicht.\n\nIn Berlin treffen wir uns vor Ort, alle anderen sind online dabei."
+  en: "Looking for people to talk psychedelic research with? Come to the open house. We are students from across Germany working on psychedelics from a scientific angle, and to start the new year we are opening the door.\n\nYou find out what we do: from the lecture series with researchers and the groups at universities to meet-ups like the evening in Berlin. You meet the people behind the PSNG and can ask whatever you have always wanted to know.\n\nAbove all, we show you where you can jump in: in a group in your city, in one of our projects or with an idea of your own. No prior knowledge needed, curiosity is enough.\n\nIn Berlin we meet in person, everyone else joins online."
 audienceNote:
   de: Für Studierende und alle Interessierten, mit oder ohne Studium. Vorwissen braucht ihr keins.
   en: For students and anyone interested, studying or not. No prior knowledge needed.
@@ -33,6 +33,55 @@ registrationUrl: https://luma.com/iofhjbjz
 registrationLabel:
   de: Anmelden über Luma
   en: Register via Luma
+cover:
+  src: ./cover.webp
+  alt:
+    de: Das PSNG-Team mit erhobenen Armen, freigestellt
+    en: The PSNG team with raised arms, cut out
+impressions:
+  title:
+    de: So sieht das bei uns aus
+    en: What this looks like with us
+  text:
+    de: 450+ Mitglieder in 13+ Städten, Vorträge mit Forschenden, Treffen vor Ort und Konferenzen. Ein paar Eindrücke aus diesem Jahr.
+    en: 450+ members in 13+ cities, lectures with researchers, in-person meet-ups and conferences. A few impressions from this year.
+  photos:
+    - src: ../abend-rund-um-psychedelika/abend-31.webp
+      alt:
+        de: Abschlusskreis beim Abend in Berlin, der ganze Raum steht im Kreis
+        en: Closing circle at the evening in Berlin, the whole room standing in a circle
+    - src: ../abend-rund-um-psychedelika/abend-09.webp
+      alt:
+        de: Gruppenfoto auf der Bühne beim Abend in Berlin
+        en: Group photo on stage at the evening in Berlin
+    - src: ../abend-rund-um-psychedelika/abend-17.webp
+      alt:
+        de: Abschlusskreis im Innenraum
+        en: Closing circle indoors
+    - src: ../tryp-expo-2026/tryp-1.webp
+      alt:
+        de: PSNG-Gruppe mit erhobenen Armen neben dem PSNG-Banner vor der Milchbar
+        en: PSNG group raising their arms next to the PSNG banner in front of the Milchbar
+    - src: ../icpr-2026/icpr-1.webp
+      alt:
+        de: PSNG-Gruppe mit Konferenzausweisen auf einer Steinbank vor einer Glasfassade
+        en: PSNG group with conference badges on a stone bench in front of a glass facade
+    - src: ../abend-rund-um-psychedelika/abend-06.webp
+      alt:
+        de: Lachender Teilnehmer im Gespräch im Garten
+        en: A laughing attendee chatting in the garden
+    - src: ../abend-rund-um-psychedelika/abend-16.webp
+      alt:
+        de: Gruppe im Garten nach der Veranstaltung
+        en: Group in the garden after the event
+    - src: ../lecture-timo-schmidt/photo-01.webp
+      alt:
+        de: Vortrag im Hörsaal, hinter dem Pult die Folie „Background & Motivation“
+        en: Lecture in a lecture hall, the slide “Background & Motivation” behind the lectern
+    - src: ../lecture-timo-schmidt/zoom-01.webp
+      alt:
+        de: Online-Vortrag per Zoom mit Teilnehmenden in der Galerie
+        en: Online lecture on Zoom with participants in the gallery
 flyer:
   src: ./flyer.webp
   alt:

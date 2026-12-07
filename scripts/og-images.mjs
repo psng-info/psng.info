@@ -67,39 +67,26 @@ async function photoDataUri(file) {
   return `data:image/png;base64,${buf.toString("base64")}`;
 }
 
-/** Gruppenfoto mit weich auslaufendem linken und oberen Rand. */
-async function groupDataUri(file, w, hgt) {
-  const mask = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${hgt}">
-    <defs>
-      <linearGradient id="x" x1="0" x2="1"><stop offset="0" stop-color="#000"/><stop offset="0.3" stop-color="#fff"/></linearGradient>
-      <linearGradient id="y" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="0.32" stop-color="#fff"/></linearGradient>
-      <mask id="m"><rect width="100%" height="100%" fill="url(#y)"/></mask>
-    </defs>
-    <rect width="100%" height="100%" fill="url(#x)" mask="url(#m)"/>
-  </svg>`);
-  const alpha = await sharp(mask).resize(w, hgt).extractChannel(0).toBuffer();
-  const rgb = await sharp(file).resize(w, hgt, { fit: "cover" }).removeAlpha().toBuffer();
-  const buf = await sharp(rgb).joinChannel(alpha).png().toBuffer();
-  return `data:image/png;base64,${buf.toString("base64")}`;
-}
-
+/** Gruppenbild: Berry-Fläche mit weißer Schrift, Foto als helle Tafel unten rechts, großes Logo oben rechts. */
 async function renderWithGroup(e, dir, groupFile) {
   const logo = fs.readFileSync(path.resolve("public/psng-logo.png"));
   const logoUri = `data:image/png;base64,${logo.toString("base64")}`;
-  const title = headline(e);
-  const gw = 660, gh = Math.round((660 * 418) / 718);
+  const gw = 600, gh = Math.round((600 * 418) / 718);
+  const photo = `data:image/png;base64,${(await sharp(groupFile).resize(gw, gh, { fit: "cover" }).png().toBuffer()).toString("base64")}`;
   const city = de(e.location).split(/[ ,(]/)[0];
   const place = e.attendance === "hybrid" && city ? `${city} & online` : e.attendance === "online" ? "Online" : city;
-  const tree = h("div", { width: 1200, height: 630, boxSizing: "border-box", background: MIST, borderTop: `14px solid ${BERRY}`, position: "relative" }, [
-    { type: "img", props: { src: await groupDataUri(groupFile, gw, gh), width: gw, height: gh, style: { position: "absolute", right: 0, bottom: 0, width: gw, height: gh } } },
-    { type: "img", props: { src: logoUri, width: 132, height: 132, style: { position: "absolute", right: 64, top: 42, width: 132, height: 132 } } },
-    h("div", { position: "absolute", left: 72, top: 56, width: 500, flexDirection: "column" }, [
-      h("div", { color: BERRY, fontFamily: "DM Sans", fontWeight: 500, fontSize: 28, marginBottom: 22 }, kicker(e)),
-      h("div", { color: INK, fontFamily: "Schibsted Grotesk", fontWeight: 700, fontSize: 76, lineHeight: 1.05 }, title),
+  const tree = h("div", { width: 1200, height: 630, boxSizing: "border-box", background: BERRY, position: "relative" }, [
+    { type: "img", props: { src: photo, width: gw, height: gh, style: { position: "absolute", right: 0, bottom: 0, width: gw, height: gh, borderTopLeftRadius: 36 } } },
+    h("div", { position: "absolute", right: 56, top: 40, width: 150, height: 150, borderRadius: 75, background: "#ffffff", alignItems: "center", justifyContent: "center" }, [
+      { type: "img", props: { src: logoUri, width: 128, height: 128, style: { width: 128, height: 128 } } },
     ]),
-    h("div", { position: "absolute", left: 72, bottom: 60, flexDirection: "column" }, [
-      h("div", { color: INK, fontFamily: "DM Sans", fontWeight: 500, fontSize: 28 }, dateLabel(e)),
-      place ? h("div", { color: MUTED, fontFamily: "DM Sans", fontSize: 26, marginTop: 8 }, place) : h("div", {}, ""),
+    h("div", { position: "absolute", left: 72, top: 60, width: 520, flexDirection: "column" }, [
+      h("div", { color: "#ffd9e6", fontFamily: "DM Sans", fontWeight: 500, fontSize: 28, marginBottom: 20 }, "Offen für alle · mit oder ohne Studium"),
+      h("div", { color: "#ffffff", fontFamily: "Schibsted Grotesk", fontWeight: 700, fontSize: 84, lineHeight: 1.02 }, headline(e)),
+    ]),
+    h("div", { position: "absolute", left: 72, bottom: 56, flexDirection: "column" }, [
+      h("div", { color: "#ffffff", fontFamily: "Schibsted Grotesk", fontWeight: 700, fontSize: 36 }, dateLabel(e).replace(/^(\w{2})\w*, (\d+)\. (\w+) (\d+)/, (_, d, n, m, y) => `${d}, ${n}. ${m.slice(0, 3)}. ${y}`)),
+      place ? h("div", { color: "#ffd9e6", fontFamily: "DM Sans", fontWeight: 500, fontSize: 30, marginTop: 8 }, place) : h("div", {}, ""),
     ]),
   ]);
   return tree;

@@ -152,6 +152,19 @@ const textLink = "inline-flex items-center gap-1 text-sm font-medium text-primar
   </header>
 
   {
+    e.cover && !past && (
+      <Image
+        src={img(e.cover.src)}
+        alt={pick(e.cover.alt, locale)}
+        widths={[640, 960, 1280]}
+        sizes="(min-width: 1024px) 960px, 100vw"
+        loading="eager"
+        class="-mt-2 mb-10 aspect-[40/21] w-full rounded-2xl border border-border bg-muted object-cover"
+      />
+    )
+  }
+
+  {
     e.status !== "scheduled" ? (
       <div class="mb-10 rounded-xl border border-destructive/30 bg-destructive/5 px-5 py-4" role="status">
         <p class="font-heading font-semibold text-destructive">
@@ -313,6 +326,28 @@ const textLink = "inline-flex items-center gap-1 text-sm font-medium text-primar
                 <span class="font-medium text-foreground">{c.events.contributionLabel}</span> {pick(e.contribution, locale)}
               </p>
             )}
+          </section>
+        )
+      }
+
+      {
+        e.impressions && (
+          <section>
+            <h2 class={h2}>{pick(e.impressions.title, locale)}</h2>
+            {e.impressions.text && <p class="mb-4 max-w-[68ch] text-reading">{pick(e.impressions.text, locale)}</p>}
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {e.impressions.photos.map((photo, i) => (
+                <div class={`overflow-hidden rounded-xl bg-muted ${i === 0 ? "col-span-2 row-span-2" : ""}`}>
+                  <Image
+                    src={img(photo.src)}
+                    alt={pick(photo.alt, locale)}
+                    widths={i === 0 ? [640, 1024] : [320, 640]}
+                    sizes={i === 0 ? "(min-width: 768px) 480px, 100vw" : "(min-width: 768px) 230px, 50vw"}
+                    class="aspect-[4/3] h-full w-full object-cover"
+                  />
+                </div>
+              ))}
+            </div>
           </section>
         )
       }
