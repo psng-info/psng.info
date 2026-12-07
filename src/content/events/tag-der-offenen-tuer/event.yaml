@@ -26,4 +26,10 @@ description:
 audienceNote:
   de: Für Studierende und alle Interessierten, mit oder ohne Studium. Vorwissen braucht ihr keins.
   en: For students and anyone interested, studying or not. No prior knowledge needed.
+contribution:
+  de: "Kostenlos. Anmeldung über Luma: Dort bekommst du den Raum in Berlin und den Online-Link, und wir fragen kurz, was dich interessiert. Kein Luma? Schreib uns an kontakt@psng.info."
+  en: "Free. Register via Luma: that is where you get the room in Berlin and the online link, and we briefly ask what you are interested in. Not on Luma? Write to us at kontakt@psng.info."
 registrationUrl: https://luma.com/iofhjbjz
+registrationLabel:
+  de: Anmelden über Luma
+  en: Register via Luma

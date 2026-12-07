@@ -16,6 +16,9 @@ import YAML from "yaml";
  * Übersprungen wird ein Event, wenn es ein von Hand gestaltetes `socialImage`
  * in event.yaml hat. Bei Events ohne Sprecherfoto, aber mit Cover, Fotos oder
  * Video-Standbild bleibt deren Bild der Fallback (siehe socialImageOf).
+ *
+ * Liegt `og-photo.webp` (z. B. ein Gruppenfoto) im Event-Ordner, kommt es
+ * unten rechts ins Bild, das Logo wandert groß nach oben rechts.
  */
 
 const root = path.resolve("src/content/events");
@@ -64,7 +67,47 @@ async function photoDataUri(file) {
   return `data:image/png;base64,${buf.toString("base64")}`;
 }
 
+/** Gruppenfoto mit weich auslaufendem linken und oberen Rand. */
+async function groupDataUri(file, w, hgt) {
+  const mask = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${hgt}">
+    <defs>
+      <linearGradient id="x" x1="0" x2="1"><stop offset="0" stop-color="#000"/><stop offset="0.3" stop-color="#fff"/></linearGradient>
+      <linearGradient id="y" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="0.32" stop-color="#fff"/></linearGradient>
+      <mask id="m"><rect width="100%" height="100%" fill="url(#y)"/></mask>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#x)" mask="url(#m)"/>
+  </svg>`);
+  const alpha = await sharp(mask).resize(w, hgt).extractChannel(0).toBuffer();
+  const rgb = await sharp(file).resize(w, hgt, { fit: "cover" }).removeAlpha().toBuffer();
+  const buf = await sharp(rgb).joinChannel(alpha).png().toBuffer();
+  return `data:image/png;base64,${buf.toString("base64")}`;
+}
+
+async function renderWithGroup(e, dir, groupFile) {
+  const logo = fs.readFileSync(path.resolve("public/psng-logo.png"));
+  const logoUri = `data:image/png;base64,${logo.toString("base64")}`;
+  const title = headline(e);
+  const gw = 660, gh = Math.round((660 * 418) / 718);
+  const city = de(e.location).split(/[ ,(]/)[0];
+  const place = e.attendance === "hybrid" && city ? `${city} & online` : e.attendance === "online" ? "Online" : city;
+  const tree = h("div", { width: 1200, height: 630, boxSizing: "border-box", background: MIST, borderTop: `14px solid ${BERRY}`, position: "relative" }, [
+    { type: "img", props: { src: await groupDataUri(groupFile, gw, gh), width: gw, height: gh, style: { position: "absolute", right: 0, bottom: 0, width: gw, height: gh } } },
+    { type: "img", props: { src: logoUri, width: 132, height: 132, style: { position: "absolute", right: 64, top: 42, width: 132, height: 132 } } },
+    h("div", { position: "absolute", left: 72, top: 56, width: 500, flexDirection: "column" }, [
+      h("div", { color: BERRY, fontFamily: "DM Sans", fontWeight: 500, fontSize: 28, marginBottom: 22 }, kicker(e)),
+      h("div", { color: INK, fontFamily: "Schibsted Grotesk", fontWeight: 700, fontSize: 76, lineHeight: 1.05 }, title),
+    ]),
+    h("div", { position: "absolute", left: 72, bottom: 60, flexDirection: "column" }, [
+      h("div", { color: INK, fontFamily: "DM Sans", fontWeight: 500, fontSize: 28 }, dateLabel(e)),
+      place ? h("div", { color: MUTED, fontFamily: "DM Sans", fontSize: 26, marginTop: 8 }, place) : h("div", {}, ""),
+    ]),
+  ]);
+  return tree;
+}
+
 async function render(slug, e, dir) {
+  const groupFile = path.join(dir, "og-photo.webp");
+  if (fs.existsSync(groupFile)) return write(await renderWithGroup(e, dir, groupFile), dir);
   const photoFile = typeof e.speakerPhoto === "string" ? path.join(dir, e.speakerPhoto) : null;
   const hasPhoto = photoFile && fs.existsSync(photoFile);
   const logo = fs.readFileSync(path.resolve("public/psng-logo.png"));
@@ -96,6 +139,10 @@ async function render(slug, e, dir) {
   }
 
   const tree = h("div", { width: 1200, height: 630, boxSizing: "border-box", background: MIST, padding: "56px 72px 60px", borderTop: `14px solid ${BERRY}` }, children);
+  return write(tree, dir);
+}
+
+async function write(tree, dir) {
   const svg = await satori(tree, { width: 1200, height: 630, fonts });
   const png = new Resvg(svg).render().asPng();
   const out = path.join(dir, "social-generated.jpg");
