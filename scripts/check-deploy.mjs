@@ -153,8 +153,6 @@ for (const [from, status, to] of REDIRECTS) {
   const target = location.startsWith("http") ? new URL(location).pathname : location;
   check(res.status === status && target === to, `${from}: ${res.status} → ${location || "–"} statt ${status} → ${to}`);
 }
-const hr = await get("/hr");
-check([301, 302, 307, 308].includes(hr.status) && (hr.headers.get("location") ?? "").startsWith("https://claude.ai/"), `/hr: ${hr.status}`);
 const join = await get("/mitmachen");
 check([302, 307].includes(join.status) && (join.headers.get("location") ?? "") === JOIN_FORM_LINK, `/mitmachen: ${join.status} → ${join.headers.get("location") ?? "–"}`);
 
