@@ -34,8 +34,8 @@ import { useLocale, type Locale } from "./locale";
 const de = {
   announcement: {
     short: "Neuer Partner: PAREA",
-    long: "Neuer Partner: PAREA, die Psychedelic Access and Research European Alliance",
-    more: "Mehr erfahren",
+    long: "Neuer Partner: PAREA (Psychedelic Access and Research European Alliance)",
+    more: "Mehr erfahren (PAREA.eu)",
     close: "Hinweis schließen",
   },
   nav: {
@@ -606,8 +606,8 @@ export type Copy = typeof de;
 const en: Copy = {
   announcement: {
     short: "New partner: PAREA",
-    long: "New partner: PAREA, the Psychedelic Access and Research European Alliance",
-    more: "Learn more",
+    long: "New partner: PAREA (Psychedelic Access and Research European Alliance)",
+    more: "Learn more (PAREA.eu)",
     close: "Close notice",
   },
   nav: {

@@ -1,7 +1,6 @@
 ---
 import { copy } from "@/i18n/copy";
 import type { Locale } from "@/i18n/locale";
-import { pathFor } from "@/i18n/routes";
 
 /*
  * Schmale Leiste über der Navigation für eine aktuelle Nachricht (z. B. neuer
@@ -14,7 +13,7 @@ export const ANNOUNCEMENT = {
   id: "partner-parea",
   /** Letzter Tag, einschließlich. */
   until: "2027-01-31",
-  href: (locale: Locale) => `${pathFor("about", locale)}#partner-parea`,
+  href: "https://parea.eu",
 };
 
 export function announcementActive(today = new Date().toISOString().slice(0, 10)) {
@@ -34,7 +33,9 @@ const c = copy[locale].announcement;
   class="fixed inset-x-0 top-0 z-[51] flex h-9 items-center justify-center bg-primary px-10 text-primary-foreground"
 >
   <a
-    href={ANNOUNCEMENT.href(locale)}
+    href={ANNOUNCEMENT.href}
+    target="_blank"
+    rel="noopener noreferrer"
     class="truncate font-heading text-sm font-medium underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none"
   >
     <span class="sm:hidden">{c.short}</span><span class="hidden sm:inline">{c.long}</span><span
