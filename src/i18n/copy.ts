@@ -32,6 +32,12 @@ import { useLocale, type Locale } from "./locale";
  * Daten – dort, wo sie gepflegt werden. Sie tragen den Typ `Localized`.
  */
 const de = {
+  announcement: {
+    short: "Neuer Partner: PAREA",
+    long: "Neuer Partner: PAREA, die Psychedelic Access and Research European Alliance",
+    more: "Mehr erfahren",
+    close: "Hinweis schließen",
+  },
   nav: {
     links: [
       { label: "Über uns", hash: "#uber-uns" },
@@ -598,6 +604,12 @@ const de = {
 export type Copy = typeof de;
 
 const en: Copy = {
+  announcement: {
+    short: "New partner: PAREA",
+    long: "New partner: PAREA, the Psychedelic Access and Research European Alliance",
+    more: "Learn more",
+    close: "Close notice",
+  },
   nav: {
     links: [
       { label: "About", hash: "#uber-uns" },

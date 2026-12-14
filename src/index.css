@@ -97,6 +97,21 @@
     scroll-padding-top: 6rem;
   }
 
+  /* Hinweisleiste oben (AnnouncementBar.astro): schiebt Navigation und Inhalt
+     um ihre Höhe nach unten, solange sie sichtbar ist. */
+  html:not(.has-banner) #announcement {
+    display: none;
+  }
+  html.has-banner {
+    scroll-padding-top: 8.25rem;
+  }
+  html.has-banner [data-site-nav] {
+    top: 2.25rem;
+  }
+  html.has-banner #inhalt {
+    padding-top: 2.25rem;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;

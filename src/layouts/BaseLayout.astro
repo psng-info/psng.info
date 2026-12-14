@@ -1,5 +1,6 @@
 ---
 import "@/index.css";
+import AnnouncementBar, { ANNOUNCEMENT, announcementActive } from "@/components/astro/AnnouncementBar.astro";
 import Footer from "@/components/astro/Footer.astro";
 import SiteNav, { type NavSection } from "@/components/SiteNav";
 import { copy } from "@/i18n/copy";
@@ -51,13 +52,25 @@ const switchTo = Object.fromEntries(
 
 const ogImage = image ?? { src: "/og-image.jpg", alt: c.meta.home.description, width: 1200, height: 630 };
 const ogImageUrl = absoluteUrl(ogImage.src);
+const banner = announcementActive();
 ---
 
 <!doctype html>
-<html lang={localeTags[locale]}>
+<html lang={localeTags[locale]} class:list={[{ "has-banner": banner }]}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {
+      banner && (
+        <script is:inline define:vars={{ id: ANNOUNCEMENT.id, until: ANNOUNCEMENT.until }}>
+          // Vor dem ersten Zeichnen: geschlossene oder abgelaufene Leiste gar nicht erst zeigen.
+          try {
+            if (localStorage.getItem("psng-announcement-closed") === id || new Date().toISOString().slice(0, 10) > until)
+              document.documentElement.classList.remove("has-banner");
+          } catch {}
+        </script>
+      )
+    }
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="PSNG" />
@@ -119,6 +132,7 @@ const ogImageUrl = absoluteUrl(ogImage.src);
     >
       {c.nav.skipToContent}
     </a>
+    {banner && <AnnouncementBar locale={locale} />}
     <SiteNav client:load locale={locale} switchTo={switchTo} current={current} />
     <!-- tabindex=-1: Ohne Fokus spränge nur der Blick, nicht die Tastatur. -->
     <main id="inhalt" tabindex="-1" class="flex-1">
@@ -132,6 +146,13 @@ const ogImageUrl = absoluteUrl(ogImage.src);
       import { initTracking } from "@/scripts/track";
       const top = consumeScrollForLocaleSwitch();
       if (top !== null) window.scrollTo({ top, behavior: "instant" });
+      // Anker aus einem Link von außen (z. B. Hinweisleiste → /ueber-uns#partner-parea):
+      // nach dem Laden sicher anspringen, auch wenn Bilder das Layout noch verschoben haben.
+      else if (location.hash.length > 1) {
+        window.addEventListener("load", () => {
+          document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ behavior: "instant" });
+        });
+      }
       initTracking();
     </script>
   </body>

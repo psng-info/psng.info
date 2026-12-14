@@ -1,0 +1,10 @@
+short: PAREA
+name: "Psychedelic Access and Research European Alliance"
+displayName: "Psychedelic Access and Research European Alliance (PAREA)"
+order: 11
+category: network
+logo: ./logo.webp
+url: https://parea.eu
+description:
+  de: "PAREA ist ein gemeinnütziges europäisches Bündnis, das Patientenorganisationen, medizinische Fachgesellschaften, wissenschaftliche Vereinigungen und psychedelische Stiftungen miteinander vernetzt. Ziel ist es, die interdisziplinäre Zusammenarbeit zu fördern und sich für einen gerechten Zugang zu psychedelikagestützten Therapien innerhalb der europäischen Gesundheitssysteme einzusetzen."
+  en: "PAREA is a non-profit European alliance bringing together patient organisations, medical associations, scientific societies and psychedelic foundations. It promotes collaboration across disciplines and advocates for equitable access to psychedelic therapies through European healthcare systems."
