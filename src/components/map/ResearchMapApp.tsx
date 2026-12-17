@@ -349,9 +349,11 @@ function ResearchMapInner() {
         <div className="lg:sticky lg:top-24">
           <GermanyDachMap
             region={filters.region}
-            clusters={filtered.clusters}
+            labs={filtered.mapLabs}
             selectedCity={filters.selectedCity}
+            selectedLabId={selectedLabId}
             onSelectCity={handleSelectCity}
+            onSelectLab={handleSelectLab}
           />
         </div>
 

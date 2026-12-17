@@ -32,9 +32,15 @@ describe("researchMap dataset hygiene", () => {
     }
   });
 
-  it("filters DE vs DACH and forensic toggle accurately", () => {
+  it("includes Prof. Volker Auwärter in default DE labs with verified psychedelic papers", () => {
     const deDefault = applyMapFilters(dataset, DEFAULT_FILTERS);
-    expect(deDefault.labs).toHaveLength(60);
+    expect(deDefault.labs).toHaveLength(61);
+
+    const freiburgAuw = deDefault.labs.find((l) => l.id === "lab-freiburg-forensik");
+    expect(freiburgAuw).toBeTruthy();
+    expect(freiburgAuw?.pi_names).toContain("Volker Auwärter");
+    expect(freiburgAuw?.paper_dois).toContain("10.1002/dta.2821");
+    expect(freiburgAuw?.paper_dois).toContain("10.1002/dta.3103");
 
     const deWithForensic = applyMapFilters(dataset, {
       ...DEFAULT_FILTERS,
@@ -46,7 +52,7 @@ describe("researchMap dataset hygiene", () => {
       ...DEFAULT_FILTERS,
       region: "DACH",
     });
-    expect(dachDefault.labs).toHaveLength(67);
+    expect(dachDefault.labs).toHaveLength(68);
 
     const dachAll = applyMapFilters(dataset, {
       ...DEFAULT_FILTERS,
@@ -83,10 +89,37 @@ describe("researchMap dataset hygiene", () => {
 });
 
 describe("ResearchMapApp", () => {
-  it("renders default DE labs, supports filters, tabs, and detail view without accessibility violations", async () => {
+  it("renders default DE labs, supports zoom splitting, neighbor hover, filters, tabs, and detail view", async () => {
     const { container } = render(<ResearchMapApp locale="de" />);
 
     expect(screen.getByText(/Abteilung Molekulares Neuroimaging/i)).toBeTruthy();
+
+    // Neighbor country hover reveals localized country name
+    const francePath = container.querySelector('[data-neighbor="FR"]');
+    expect(francePath).toBeTruthy();
+    fireEvent.mouseEnter(francePath!);
+    expect(screen.getByText("Frankreich")).toBeTruthy();
+    fireEvent.mouseLeave(francePath!);
+
+    // Clicking Freiburg cluster bubble zooms in and splits into individual lab pins incl. Prof. Auwärter
+    const svgMap = screen.getByRole("group", { name: /Interaktive Karte/i });
+    const freiburgBubble = within(svgMap).getByRole("button", { name: /Freiburg: 3 Einrichtungen/i });
+    fireEvent.click(freiburgBubble);
+
+    const auwPin = within(svgMap).getByRole("button", {
+      name: /AG Prof\. Volker Auwärter.*Freiburg/i,
+    });
+    expect(auwPin).toBeTruthy();
+    fireEvent.click(auwPin);
+
+    expect(screen.getByRole("heading", { name: /AG Prof\. Volker Auwärter/i })).toBeTruthy();
+    expect(screen.getAllByText(/1P.LSD/i).length).toBeGreaterThanOrEqual(2);
+    expect(container.querySelector('a[href="https://doi.org/10.1002/dta.2821"]')).toBeTruthy();
+
+    // Return to Freiburg list via back button, then reset zoom to restore cluster view
+    fireEvent.click(screen.getByRole("button", { name: /Zurück zur Liste/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Ansicht zurücksetzen/i }));
+    expect(within(svgMap).getByRole("button", { name: /Freiburg: 3 Einrichtungen/i })).toBeTruthy();
 
     // Toggle student opportunities on then off
     const studentBtn = screen.getByRole("button", {

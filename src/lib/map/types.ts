@@ -116,12 +116,24 @@ export interface ResearchMapDataset {
   papers: MapPaper[];
 }
 
+export type GeoCountryCode =
+  | "DE"
+  | "CH"
+  | "AT"
+  | "FR"
+  | "NL"
+  | "BE"
+  | "LU"
+  | "DK"
+  | "PL"
+  | "CZ";
+
 export interface GeoFeature {
   type: "Feature";
   properties: {
     name: string;
     code: string;
-    country: "DE" | "CH" | "AT";
+    country: GeoCountryCode;
   };
   geometry: {
     type: "Polygon" | "MultiPolygon";
