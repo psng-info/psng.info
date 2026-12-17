@@ -569,14 +569,10 @@ const de = {
   map: {
     title: "Psychedelische Forschungslandschaft",
     intro:
-      "Wo in Deutschland zu Psychedelika geforscht wird, welche klinischen Studien laufen und wo Abschlussarbeiten oder Promotionen möglich sind (optional inklusive Partner-Standorte in der Schweiz).",
+      "Wo in Deutschland zu Psychedelika geforscht wird, welche klinischen Studien laufen und wo Abschlussarbeiten oder Promotionen möglich sind.",
     notice:
       "Vorläufiger Community-Datensatz (Stand Dezember 2026): Kuratiert aus der PSNG-Übersicht, Hochschulwebseiten, ClinicalTrials.gov und Publikationsdatenbanken. Einzelne Angaben können veraltet oder unvollständig sein.",
     reportLinkLabel: "Korrektur oder Labor melden",
-    region: {
-      de: "Deutschland",
-      dach: "DACH (+ Schweiz)",
-    },
     filters: {
       searchPlaceholder: "Labor, Stadt, Person, Substanz oder Studie suchen...",
       searchLabel: "Forschungsdaten durchsuchen",
@@ -701,7 +697,7 @@ const de = {
     methodology: {
       title: "Datenbasis, Methodik und Grenzen",
       paragraphs: [
-        "Diese Karte kombiniert eine manuell kuratierte Übersicht aktiver Arbeitsgruppen im DACH-Raum mit automatisierten Abfragen aus OpenAlex, Europe PMC und ClinicalTrials.gov (v2, Stand Dezember 2026).",
+        "Diese Karte kombiniert eine manuell kuratierte Übersicht aktiver Arbeitsgruppen in Deutschland mit automatisierten Abfragen aus OpenAlex, Europe PMC und ClinicalTrials.gov (v2, Stand Dezember 2026).",
         "Mehrdeutige Akronyme (etwa MRT-Pulssequenzen oder Funkverfahren), fachfremde Artbeschreibungen sowie Fehlzuordnungen aus Verlagsorten und internationalen Koautor*innen wurden herausgefiltert. Forensisch-toxikologische Labore bleiben standardmäßig ausgeblendet und lassen sich bei Bedarf mit einem Klick zuschalten.",
         "Auf dieser öffentlichen Website erscheinen ausschließlich Institutionsseiten und allgemeine Funktionspostfächer. Persönliche dienstliche E-Mail-Adressen einzelner Forschender sind aus Datenschutzgründen bewusst nicht enthalten.",
       ],
@@ -738,7 +734,7 @@ const de = {
     map: {
       title: "Forschungskarte – PSNG",
       description:
-        "Interaktive Übersicht psychedelischer Arbeitsgruppen, klinischer Studien, Publikationen und Möglichkeiten für Studierende in Deutschland und dem DACH-Raum.",
+        "Interaktive Übersicht psychedelischer Arbeitsgruppen, klinischer Studien, Publikationen und Möglichkeiten für Studierende in Deutschland.",
     },
     imprint: {
       title: "Impressum – PSNG",
@@ -1283,14 +1279,10 @@ const en: Copy = {
   map: {
     title: "Psychedelic research landscape",
     intro:
-      "Explore active psychedelic research groups across Germany, ongoing clinical trials, key publications, and pathways for students seeking a thesis or PhD (with an optional DACH view including Swiss hubs).",
+      "Explore active psychedelic research groups across Germany, ongoing clinical trials, key publications, and pathways for students seeking a thesis or PhD.",
     notice:
       "Preliminary community dataset (December 2026): compiled from PSNG curation, university websites, ClinicalTrials.gov, and literature databases. Individual entries may lag behind recent lab changes.",
     reportLinkLabel: "Report an update or missing lab",
-    region: {
-      de: "Germany",
-      dach: "DACH (+ Switzerland)",
-    },
     filters: {
       searchPlaceholder: "Search labs, cities, researchers, substances, or trials...",
       searchLabel: "Search research data",
@@ -1415,7 +1407,7 @@ const en: Copy = {
     methodology: {
       title: "Data sources, methodology, and limits",
       paragraphs: [
-        "This map combines a manually curated directory of active DACH research groups with structured extracts from OpenAlex, Europe PMC, and ClinicalTrials.gov (v2, December 2026).",
+        "This map combines a manually curated directory of active German research groups with structured extracts from OpenAlex, Europe PMC, and ClinicalTrials.gov (v2, December 2026).",
         "False-positive acronyms (such as MRI pulse sequences or wireless modulation papers), unrelated taxonomic hits, publisher-address misattributions, and international co-author spillover were systematically removed. Forensic toxicology units are hidden by default and can be toggled on with one click.",
         "To protect personal contact details, this public page displays only official institutional URLs and shared generic mailboxes rather than individual researchers' personal email addresses.",
       ],
@@ -1452,7 +1444,7 @@ const en: Copy = {
     map: {
       title: "Research map – PSNG",
       description:
-        "Interactive landscape of psychedelic research groups, clinical trials, key publications, and student opportunities across Germany and DACH.",
+        "Interactive landscape of psychedelic research groups, clinical trials, key publications, and student opportunities across Germany.",
     },
     imprint: {
       title: "Imprint – PSNG",

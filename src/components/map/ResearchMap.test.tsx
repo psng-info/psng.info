@@ -21,9 +21,10 @@ const ALLOWED_GENERIC_EMAILS = new Set([
 ]);
 
 describe("researchMap dataset hygiene", () => {
-  it("contains zero personal emails and zero em dashes", () => {
+  it("contains zero personal emails, zero em dashes, and zero CH entries in public online export", () => {
     const serialized = JSON.stringify(dataset);
     expect(serialized).not.toContain("—");
+    expect(dataset.labs.filter((l) => l.country === "CH")).toHaveLength(0);
 
     const foundEmails =
       serialized.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) ?? [];
@@ -47,19 +48,6 @@ describe("researchMap dataset hygiene", () => {
       includeForensic: true,
     });
     expect(deWithForensic.labs).toHaveLength(64);
-
-    const dachDefault = applyMapFilters(dataset, {
-      ...DEFAULT_FILTERS,
-      region: "DACH",
-    });
-    expect(dachDefault.labs).toHaveLength(68);
-
-    const dachAll = applyMapFilters(dataset, {
-      ...DEFAULT_FILTERS,
-      region: "DACH",
-      includeForensic: true,
-    });
-    expect(dachAll.labs).toHaveLength(71);
   });
 
   it("has DE and EN copy labels for all facet keys present in the dataset", () => {
@@ -89,17 +77,24 @@ describe("researchMap dataset hygiene", () => {
 });
 
 describe("ResearchMapApp", () => {
-  it("renders default DE labs, supports zoom splitting, neighbor hover, filters, tabs, and detail view", async () => {
+  it("renders DE labs only, supports zoom splitting, neighbor hover, filters, tabs, and detail view", async () => {
     const { container } = render(<ResearchMapApp locale="de" />);
 
     expect(screen.getByText(/Abteilung Molekulares Neuroimaging/i)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /DACH/i })).toBeNull();
 
-    // Neighbor country hover reveals localized country name
+    // Neighbor country hover reveals localized country names incl. France and Switzerland
     const francePath = container.querySelector('[data-neighbor="FR"]');
     expect(francePath).toBeTruthy();
     fireEvent.mouseEnter(francePath!);
     expect(screen.getByText("Frankreich")).toBeTruthy();
     fireEvent.mouseLeave(francePath!);
+
+    const chPath = container.querySelector('[data-neighbor="CH"]');
+    expect(chPath).toBeTruthy();
+    fireEvent.mouseEnter(chPath!);
+    expect(screen.getByText("Schweiz")).toBeTruthy();
+    fireEvent.mouseLeave(chPath!);
 
     // Clicking Freiburg cluster bubble zooms in and splits into individual lab pins incl. Prof. Auwärter
     const svgMap = screen.getByRole("group", { name: /Interaktive Karte/i });
@@ -130,11 +125,10 @@ describe("ResearchMapApp", () => {
     fireEvent.click(studentBtn);
     expect(studentBtn.getAttribute("aria-pressed")).toBe("false");
 
-    // Toggle DACH region and find Basel Liechti Lab
-    fireEvent.click(screen.getByRole("button", { name: /DACH/i }));
+    // Search for Prof. Auwärter
     const searchInput = screen.getByRole("searchbox");
-    fireEvent.change(searchInput, { target: { value: "Liechti" } });
-    expect(screen.getByText(/Liechti Lab/i)).toBeTruthy();
+    fireEvent.change(searchInput, { target: { value: "Auwärter" } });
+    expect(screen.getByText(/AG Prof\. Volker Auwärter/i)).toBeTruthy();
 
     // Verify no 'unknown' leaked into student format dropdown
     const studentSelect = screen.getByLabelText(/Alle Formate/i);

@@ -9,7 +9,7 @@ import {
   extractFilterOptions,
   type MapFilterState,
 } from "@/lib/map/filters";
-import type { MapRegion, ResearchMapDataset } from "@/lib/map/types";
+import type { ResearchMapDataset } from "@/lib/map/types";
 import { GermanyDachMap } from "./GermanyDachMap";
 import { LabPanel, type PanelTab } from "./LabPanel";
 
@@ -143,36 +143,6 @@ function ResearchMapInner() {
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             )}
-          </div>
-
-          {/* Region segmented control */}
-          <div
-            role="group"
-            aria-label={c.map.region.de}
-            className="grid h-11 w-full grid-cols-2 rounded-xl border border-border bg-secondary p-1 sm:inline-flex sm:w-auto"
-          >
-            {(["DE", "DACH"] as MapRegion[]).map((reg) => {
-              const active = filters.region === reg;
-              const label = reg === "DE" ? c.map.region.de : c.map.region.dach;
-              return (
-                <button
-                  key={reg}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => {
-                    setSelectedLabId(null);
-                    updateFilters({ region: reg, selectedCity: null });
-                  }}
-                  className={`rounded-lg px-3.5 font-heading text-xs font-semibold transition-colors ${
-                    active
-                      ? "bg-card text-foreground shadow-sm"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {label}
-                </button>
-              );
-            })}
           </div>
 
           {/* Prominent Student opportunities button */}

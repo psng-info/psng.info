@@ -3,9 +3,9 @@
     "generated": "2026-12-17",
     "counts": {
       "labs_de": 64,
-      "labs_ch": 7,
-      "labs_total": 71,
-      "researchers_included": 602,
+      "labs_ch": 0,
+      "labs_total": 64,
+      "researchers_included": 600,
       "researchers_master_total": 985,
       "trials_de": 12,
       "papers_key": 427,
@@ -4518,367 +4518,6 @@
         "10.1038/s41467-024-52429-9",
         "10.1002/cpt.70018"
       ]
-    },
-    {
-      "id": "lab-ch-basel-liechti",
-      "name": {
-        "de": "FG Klinische Pharmakologie und Toxikologie (Liechti Lab)",
-        "en": "Clinical Pharmacology and Toxicology (Liechti Lab)"
-      },
-      "institution": "University Hospital Basel / University of Basel",
-      "city": "Basel",
-      "state": "Basel-Stadt",
-      "country": "CH",
-      "lat": 47.5625,
-      "lng": 7.5825,
-      "entity_type": "academic_lab",
-      "disciplines": [
-        "pharmacology_chemistry",
-        "clinical_psychiatry"
-      ],
-      "substances": [
-        "LSD",
-        "psilocybin",
-        "MDMA",
-        "DMT",
-        "mescaline"
-      ],
-      "focus": {
-        "de": "Weltweit führende Human-Pharmakologie und klinische Studien zu LSD, Psilocybin, MDMA, DMT und Meskalin.",
-        "en": "Leading human clinical pharmacology and randomized trials with LSD, psilocybin, MDMA, DMT, and mescaline."
-      },
-      "student_opportunities": {
-        "available": false,
-        "types": [
-          "unknown"
-        ],
-        "note": {
-          "de": "Möglichkeiten für externe Studierende laut Website unklar; Anfragen über das Labor möglich.",
-          "en": "Opportunities for external students unclear on the website; direct inquiry possible."
-        },
-        "url": "https://pharma.unibas.ch/de/personen/matthias-emanuel-liechti/"
-      },
-      "website_url": "https://pharma.unibas.ch/de/personen/matthias-emanuel-liechti/",
-      "contact_url": "https://pharma.unibas.ch/de/personen/matthias-emanuel-liechti/projekte/",
-      "public_email": null,
-      "pi_names": [
-        "Matthias E. Liechti",
-        "Friederike Holze",
-        "Patrick Vizeli"
-      ],
-      "rico_listed": true,
-      "verification_status": "verified_2026-12",
-      "researcher_ids": [],
-      "trial_ids": [],
-      "paper_dois": []
-    },
-    {
-      "id": "lab-ch-basel-upk",
-      "name": {
-        "de": "Klinischer Forschungsbereich für substanzgestützte Therapie",
-        "en": "Clinical Research Group for Substance-Assisted Therapy"
-      },
-      "institution": "Universitäre Psychiatrische Kliniken (UPK) Basel",
-      "city": "Basel",
-      "state": "Basel-Stadt",
-      "country": "CH",
-      "lat": 47.568,
-      "lng": 7.5588,
-      "entity_type": "academic_lab",
-      "disciplines": [
-        "clinical_psychiatry",
-        "pharmacology_chemistry"
-      ],
-      "substances": [
-        "LSD",
-        "psilocybin",
-        "MDMA"
-      ],
-      "focus": {
-        "de": "Therapeutische Wirksamkeit und Langzeiteffekte von Psychedelika bei Depressionen, Angst- und Suchterkrankungen.",
-        "en": "Therapeutic efficacy and long-term outcomes of psychedelics in depression, anxiety, and substance use disorders."
-      },
-      "student_opportunities": {
-        "available": false,
-        "types": [
-          "unknown"
-        ],
-        "note": {
-          "de": "Möglichkeiten für externe Studierende laut Website unklar.",
-          "en": "Opportunities for external students unclear on the website."
-        },
-        "url": "https://kfs.medizin.unibas.ch/de/ueber-uns/"
-      },
-      "website_url": "https://kfs.medizin.unibas.ch/de/ueber-uns/",
-      "contact_url": "https://kfs.medizin.unibas.ch/de/projekte/",
-      "public_email": null,
-      "pi_names": [
-        "Felix Müller"
-      ],
-      "rico_listed": true,
-      "verification_status": "verified_2026-12",
-      "researcher_ids": [],
-      "trial_ids": [],
-      "paper_dois": []
-    },
-    {
-      "id": "lab-ch-zurich-vollenweider",
-      "name": {
-        "de": "Forschungseinheit Neurophenomenologie des Bewusstseins",
-        "en": "Neurophenomenology of Consciousness Research Unit"
-      },
-      "institution": "University of Zurich / PUK Zürich",
-      "city": "Zürich",
-      "state": "Zürich",
-      "country": "CH",
-      "lat": 47.3474,
-      "lng": 8.5673,
-      "entity_type": "academic_lab",
-      "disciplines": [
-        "neuroscience_imaging",
-        "clinical_psychiatry"
-      ],
-      "substances": [
-        "psilocybin",
-        "LSD",
-        "DMT",
-        "ayahuasca"
-      ],
-      "focus": {
-        "de": "Veränderte Bewusstseinszustände, Neuroplastizität, Selbstwahrnehmung, Emotionsregulation sowie Psilocybin-Studien bei Depression und Meditation.",
-        "en": "Altered states of consciousness, neuroplasticity, self-perception, emotion regulation, and psilocybin trials in depression and meditation."
-      },
-      "student_opportunities": {
-        "available": false,
-        "types": [
-          "unknown"
-        ],
-        "note": {
-          "de": "Möglichkeiten für externe Studierende laut Website unklar.",
-          "en": "Opportunities for external students unclear on the website."
-        },
-        "url": "https://www.dapp.uzh.ch/en/cfpr/researchgroups/neurophenomenology-of-consciousness/research.html"
-      },
-      "website_url": "https://www.dapp.uzh.ch/en/cfpr/researchgroups/neurophenomenology-of-consciousness/research.html",
-      "contact_url": "https://www.dapp.uzh.ch/en/cfpr/researchgroups/neurophenomenology-of-consciousness/team/vollenweider.html",
-      "public_email": null,
-      "pi_names": [
-        "Franz X. Vollenweider",
-        "Daniel Meling"
-      ],
-      "rico_listed": true,
-      "verification_status": "verified_2026-12",
-      "researcher_ids": [
-        "DE-0190"
-      ],
-      "trial_ids": [],
-      "paper_dois": [
-        "10.1093/ijnp/pyx047",
-        "10.1038/s41398-026-03961-3"
-      ]
-    },
-    {
-      "id": "lab-ch-zurich-scheidegger",
-      "name": {
-        "de": "Psychedelische Forschung und Therapieentwicklung",
-        "en": "Psychedelic Research and Therapy Development"
-      },
-      "institution": "University of Zurich / PUK Zürich",
-      "city": "Zürich",
-      "state": "Zürich",
-      "country": "CH",
-      "lat": 47.3492,
-      "lng": 8.565,
-      "entity_type": "academic_lab",
-      "disciplines": [
-        "clinical_psychiatry",
-        "psychology_psychotherapy"
-      ],
-      "substances": [
-        "DMT",
-        "ayahuasca",
-        "psilocybin"
-      ],
-      "focus": {
-        "de": "Transdiagnostische Wirkmechanismen von Psychedelika, DMT/Harmin-Formulierungen, neurobehaviorale Plastizität und Therapieentwicklung.",
-        "en": "Transdiagnostic mechanisms of psychedelics, DMT/harmine formulations, neurobehavioral plasticity, and therapy development."
-      },
-      "student_opportunities": {
-        "available": false,
-        "types": [
-          "unknown"
-        ],
-        "note": {
-          "de": "Möglichkeiten für externe Studierende laut Website unklar.",
-          "en": "Opportunities for external students unclear on the website."
-        },
-        "url": "https://www.dapp.uzh.ch/en/cfpr/researchgroups/psychedelic-research-therapy-development.html"
-      },
-      "website_url": "https://www.dapp.uzh.ch/en/cfpr/researchgroups/psychedelic-research-therapy-development.html",
-      "contact_url": "https://www.dapp.uzh.ch/en/cfpr/researchgroups/psychedelic-research-therapy-development/research.html",
-      "public_email": null,
-      "pi_names": [
-        "Milan Scheidegger",
-        "Daniel Meling"
-      ],
-      "rico_listed": true,
-      "verification_status": "verified_2026-12",
-      "researcher_ids": [
-        "DE-0023"
-      ],
-      "trial_ids": [],
-      "paper_dois": [
-        "10.3389/fpsyt.2023.1302559",
-        "10.3390/psychoactives3020014",
-        "10.1177/02698811241282637"
-      ]
-    },
-    {
-      "id": "lab-ch-zurich-herdener",
-      "name": {
-        "de": "Forschungsgruppe Suchterkrankungen (PUK Zürich)",
-        "en": "Addictive Disorders Research Group (PUK Zürich)"
-      },
-      "institution": "University of Zurich / PUK Zürich",
-      "city": "Zürich",
-      "state": "Zürich",
-      "country": "CH",
-      "lat": 47.3505,
-      "lng": 8.569,
-      "entity_type": "academic_lab",
-      "disciplines": [
-        "epidemiology_addiction",
-        "clinical_psychiatry"
-      ],
-      "substances": [
-        "psilocybin",
-        "MDMA"
-      ],
-      "focus": {
-        "de": "Neurobiologische Grundlagen von Suchterkrankungen, pharmakologische Interventionen, Neurofeedback und Substanzgebrauch.",
-        "en": "Neurobiological foundations of addictive disorders, pharmacological interventions, and neurofeedback."
-      },
-      "student_opportunities": {
-        "available": false,
-        "types": [
-          "unknown"
-        ],
-        "note": {
-          "de": "Möglichkeiten für externe Studierende laut Website unklar.",
-          "en": "Opportunities for external students unclear on the website."
-        },
-        "url": "https://www.dapp.uzh.ch/en/cfpr/researchgroups/addictive-disorders.html"
-      },
-      "website_url": "https://www.dapp.uzh.ch/en/cfpr/researchgroups/addictive-disorders.html",
-      "contact_url": "https://www.dapp.uzh.ch/en/cfpr/researchgroups/addictive-disorders/research.html",
-      "public_email": null,
-      "pi_names": [
-        "Marcus Herdener"
-      ],
-      "rico_listed": true,
-      "verification_status": "verified_2026-12",
-      "researcher_ids": [],
-      "trial_ids": [],
-      "paper_dois": []
-    },
-    {
-      "id": "lab-ch-fribourg-hasler",
-      "name": {
-        "de": "Molecular Psychiatry Lab (FG Gregor Hasler)",
-        "en": "Molecular Psychiatry Lab (Gregor Hasler)"
-      },
-      "institution": "University of Fribourg",
-      "city": "Fribourg",
-      "state": "Fribourg",
-      "country": "CH",
-      "lat": 46.7942,
-      "lng": 7.1528,
-      "entity_type": "academic_lab",
-      "disciplines": [
-        "clinical_psychiatry",
-        "neuroscience_imaging"
-      ],
-      "substances": [
-        "psilocybin",
-        "LSD",
-        "MDMA"
-      ],
-      "focus": {
-        "de": "Psychedelika und Neuroplastizität, affektive Störungen, Nebenwirkungs-Inventar (Swiss Psychedelic Side Effects Inventory) und klinische Anwendung in der Schweiz.",
-        "en": "Psychedelics and neuroplasticity, mood disorders, standardized side-effect assessment, and clinical psychedelic therapy in Switzerland."
-      },
-      "student_opportunities": {
-        "available": false,
-        "types": [
-          "unknown"
-        ],
-        "note": {
-          "de": "Möglichkeiten für externe Studierende laut Website unklar.",
-          "en": "Opportunities for external students unclear on the website."
-        },
-        "url": "https://www.unifr.ch/med/de/research/group/hasler/"
-      },
-      "website_url": "https://www.unifr.ch/med/de/research/group/hasler/",
-      "contact_url": "https://www.unifr.ch/med/en/research/group/hasler/psychedelika-therapie/",
-      "public_email": null,
-      "pi_names": [
-        "Gregor Hasler",
-        "Abigail E. Calder"
-      ],
-      "rico_listed": true,
-      "verification_status": "verified_2026-12",
-      "researcher_ids": [],
-      "trial_ids": [],
-      "paper_dois": []
-    },
-    {
-      "id": "lab-ch-geneva-zullino",
-      "name": {
-        "de": "FG Suchterkrankungen (Universität Genf / HUG)",
-        "en": "Addictive Disorders Group (University of Geneva / HUG)"
-      },
-      "institution": "University of Geneva / HUG",
-      "city": "Geneva",
-      "state": "Geneva",
-      "country": "CH",
-      "lat": 46.1932,
-      "lng": 6.1489,
-      "entity_type": "academic_lab",
-      "disciplines": [
-        "epidemiology_addiction",
-        "clinical_psychiatry"
-      ],
-      "substances": [
-        "psilocybin",
-        "LSD",
-        "psychedelics (general)"
-      ],
-      "focus": {
-        "de": "Suchtforschung, Psychopathologie von Substanzgebrauch sowie ausgewählte Arbeiten zu psychedelischer Therapie in der Schweiz.",
-        "en": "Addiction psychiatry, substance use epidemiology, and selected research on psychedelic-assisted therapy in Switzerland."
-      },
-      "student_opportunities": {
-        "available": false,
-        "types": [
-          "unknown"
-        ],
-        "note": {
-          "de": "Möglichkeiten für externe Studierende unklar; Psychedelika sind ein Teilbereich der Forschung.",
-          "en": "External student opportunities unclear; psychedelics are one subtopic of the group."
-        },
-        "url": "https://neurocenter-unige.ch/research-groups/daniele-zullino/"
-      },
-      "website_url": "https://neurocenter-unige.ch/research-groups/daniele-zullino/",
-      "contact_url": "https://neurocenter-unige.ch/research-groups/daniele-zullino/",
-      "public_email": null,
-      "pi_names": [
-        "Daniele Zullino"
-      ],
-      "rico_listed": true,
-      "verification_status": "verified_2026-12",
-      "researcher_ids": [],
-      "trial_ids": [],
-      "paper_dois": []
     }
   ],
   "researchers": [
@@ -5724,43 +5363,6 @@
       "orcid": "0009-0004-3190-8684",
       "profile": "",
       "verification_status": "auto_cleaned"
-    },
-    {
-      "id": "DE-0023",
-      "name": "Daniel Meling",
-      "role": "unknown",
-      "stage": "unknown",
-      "inst": "University of Zurich / PUK Zürich",
-      "city": "Zürich",
-      "country_current": "CH",
-      "in_germany_now": true,
-      "lab_id": "lab-ch-zurich-scheidegger",
-      "substances": [
-        "psilocybin",
-        "DMT",
-        "ayahuasca"
-      ],
-      "indications": [
-        "depression",
-        "anxiety",
-        "healthy volunteers",
-        "mystical/spiritual experience",
-        "consciousness"
-      ],
-      "methods": [
-        "fMRI/neuroimaging",
-        "randomized controlled trial",
-        "qualitative",
-        "pharmacokinetics/pharmacology",
-        "psychotherapy"
-      ],
-      "n": 12,
-      "cites": 174,
-      "fy": 2023,
-      "ly": 2026,
-      "orcid": "0000-0001-9118-5431",
-      "profile": "",
-      "verification_status": "verified_2026-12"
     },
     {
       "id": "DE-0024",
@@ -10237,33 +9839,6 @@
       "fy": 2022,
       "ly": 2024,
       "orcid": "0000-0002-9448-6528",
-      "profile": "",
-      "verification_status": "verified_2026-12"
-    },
-    {
-      "id": "DE-0190",
-      "name": "Franz X. Vollenweider",
-      "role": "unknown",
-      "stage": "established (inferred)",
-      "inst": "University of Zurich / PUK Zürich",
-      "city": "Zürich",
-      "country_current": "CH",
-      "in_germany_now": true,
-      "lab_id": "lab-ch-zurich-vollenweider",
-      "substances": [
-        "psilocybin"
-      ],
-      "indications": [
-        "depression",
-        "addiction/substance use",
-        "healthy volunteers"
-      ],
-      "methods": [],
-      "n": 2,
-      "cites": 235,
-      "fy": 2017,
-      "ly": 2026,
-      "orcid": "0000-0001-9053-6164",
       "profile": "",
       "verification_status": "verified_2026-12"
     },
@@ -22124,8 +21699,7 @@
         "healthy volunteers"
       ],
       "lab_ids": [
-        "lab-hu-psych",
-        "lab-ch-zurich-vollenweider"
+        "lab-hu-psych"
       ]
     },
     {
@@ -24437,8 +24011,7 @@
         "healthy volunteers"
       ],
       "lab_ids": [
-        "lab-dresden-cogneuro",
-        "lab-ch-zurich-scheidegger"
+        "lab-dresden-cogneuro"
       ]
     },
     {
@@ -24651,8 +24224,7 @@
         "depression"
       ],
       "lab_ids": [
-        "lab-freiburg-psychosom",
-        "lab-ch-zurich-scheidegger"
+        "lab-freiburg-psychosom"
       ]
     },
     {
@@ -25846,9 +25418,7 @@
       "indications": [
         "mystical/spiritual experience"
       ],
-      "lab_ids": [
-        "lab-ch-zurich-scheidegger"
-      ]
+      "lab_ids": []
     },
     {
       "doi": "10.3389/fnhum.2023.1080177",
@@ -28903,8 +28473,7 @@
       ],
       "lab_ids": [
         "lab-zi-neuroimaging",
-        "lab-zi-psychopharm",
-        "lab-ch-zurich-vollenweider"
+        "lab-zi-psychopharm"
       ]
     },
     {
