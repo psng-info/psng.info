@@ -1,5 +1,45 @@
 export type MapRegion = "DE" | "DACH";
 
+export type MapVersion = "lennert" | "rico";
+
+export interface RicoLabEntry {
+  id: string;
+  row_number: number;
+  institution: string;
+  stadt: string;
+  land: string;
+  country: "DE" | "CH";
+  lat: number;
+  lng: number;
+  arbeitsgruppe: string;
+  leitung: string;
+  forschungsschwerpunkt: string;
+  fachrichtung: string;
+  fachrichtungen: string[];
+  studien_link: string;
+  moeglichkeiten_fuer_studis: string;
+  has_student_opportunities: boolean;
+  website: string;
+  kontakt_url: string | null;
+  kontakt_email: string | null;
+  kontakt_privat_im_original: boolean;
+  interessant_fuer_psng: string;
+  anmerkungen: string;
+  quelle: string;
+  recherchiert_am: string;
+  status: string;
+}
+
+export interface RicoDataset {
+  meta: {
+    source: string;
+    total: number;
+    de: number;
+    ch: number;
+  };
+  entries: RicoLabEntry[];
+}
+
 export type EntityType =
   | "academic_lab"
   | "clinical_trial_site"

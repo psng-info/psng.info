@@ -3,11 +3,13 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import axe from "axe-core";
 import { copy } from "@/i18n/copy";
 import rawDataset from "@/data/researchMap.json";
+import rawRicoDataset from "@/data/ricoLabs.json";
 import { applyMapFilters, DEFAULT_FILTERS } from "@/lib/map/filters";
-import type { ResearchMapDataset } from "@/lib/map/types";
+import type { ResearchMapDataset, RicoDataset } from "@/lib/map/types";
 import { ResearchMapApp } from "./ResearchMapApp";
 
 const dataset = rawDataset as ResearchMapDataset;
+const ricoDataset = rawRicoDataset as RicoDataset;
 
 const ALLOWED_GENERIC_EMAILS = new Set([
   "psychedelika-studien@zi-mannheim.de",
@@ -48,6 +50,22 @@ describe("researchMap dataset hygiene", () => {
       includeForensic: true,
     });
     expect(deWithForensic.labs).toHaveLength(64);
+  });
+
+  it("keeps Rico's OG 22 entries (15 DE, 7 CH) verbatim without personal emails or em dashes", () => {
+    expect(ricoDataset.entries).toHaveLength(22);
+    expect(ricoDataset.entries.filter((e) => e.country === "DE")).toHaveLength(15);
+    expect(ricoDataset.entries.filter((e) => e.country === "CH")).toHaveLength(7);
+
+    const serialized = JSON.stringify(ricoDataset);
+    expect(serialized).not.toContain("—");
+    expect(serialized).not.toMatch(/[A-Za-z0-9._%+-]+\(at\)[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
+
+    const foundEmails =
+      serialized.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) ?? [];
+    for (const email of foundEmails) {
+      expect(["info@circe-science.com", "info@dgpft.de"]).toContain(email.toLowerCase());
+    }
   });
 
   it("has DE and EN copy labels for all facet keys present in the dataset", () => {
@@ -166,10 +184,38 @@ describe("ResearchMapApp", () => {
     fireEvent.click(within(tablist).getByRole("tab", { name: /Forschende/i }));
     expect(screen.getByText(/Gerhard Gründer/i)).toBeTruthy();
 
-    // Run axe accessibility check
+    // Run axe accessibility check in Lennert mode
     const results = await axe.run(container, {
       rules: { "color-contrast": { enabled: false } },
     });
     expect(results.violations).toEqual([]);
+
+    // Switch toggle to Rico's verbatim OG dataset and verify CH + DE entries
+    const versionGroup = screen.getByRole("group", { name: /Datensatz/i });
+    fireEvent.click(within(versionGroup).getByRole("button", { name: /^Rico$/i }));
+
+    expect(screen.getByText(/Original-Tabelle von Rico/i)).toBeTruthy();
+    expect(screen.getByText(/Daniele Zullino/i)).toBeTruthy();
+
+    const ziRicoCard = screen.getByRole("button", {
+      name: /Zentralinsitut für Seelische Gesundheit/i,
+    });
+    fireEvent.click(ziRicoCard);
+    expect(
+      screen.getByText(/Website nennt offene Masterarbeiten, Stand prüfen/i),
+    ).toBeTruthy();
+    expect(
+      screen.getByText(/Persönliche E-Mail nur im internen Original-Sheet/i),
+    ).toBeTruthy();
+
+    const ricoAxe = await axe.run(container, {
+      rules: { "color-contrast": { enabled: false } },
+    });
+    expect(ricoAxe.violations).toEqual([]);
+
+    // Switch back to Lennert
+    fireEvent.click(within(versionGroup).getByRole("button", { name: /^Lennert$/i }));
+    expect(screen.getByRole("tablist")).toBeTruthy();
+    expect(screen.getAllByText(/Abteilung Molekulares Neuroimaging/i).length).toBeGreaterThan(0);
   });
 });

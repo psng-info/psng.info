@@ -23,6 +23,9 @@ const MAJOR_CITY_LABELS = new Set([
   "Bonn",
   "Basel",
   "Zurich",
+  "Zürich",
+  "Fribourg",
+  "Genf",
 ]);
 
 const CITY_DISPLAY_SHORT: Record<string, string> = {
@@ -487,9 +490,20 @@ export function GermanyDachMap({
           {/* Neighboring European countries with hover highlight & label */}
           <g>
             {neighborFeatures.map((feat) => {
+              const isActiveCh = region === "DACH" && feat.country === "CH";
               const isNeighborHovered = hoveredNeighbor === feat.country;
-              const fill = isNeighborHovered ? "#EAE1E5" : "#F2ECEE";
-              const stroke = isNeighborHovered ? "#9F8F95" : "#E4DADF";
+              const fill = isNeighborHovered
+                ? isActiveCh
+                  ? "#FBF6F8"
+                  : "#EAE1E5"
+                : isActiveCh
+                  ? "#FFFFFF"
+                  : "#F2ECEE";
+              const stroke = isNeighborHovered
+                ? "#9F8F95"
+                : isActiveCh
+                  ? "#CFC2C7"
+                  : "#E4DADF";
 
               return (
                 <path
@@ -497,7 +511,7 @@ export function GermanyDachMap({
                   d={feat.d}
                   fill={fill}
                   stroke={stroke}
-                  strokeWidth={0.9 * invZ}
+                  strokeWidth={(isActiveCh ? 1.2 : 0.9) * invZ}
                   strokeLinejoin="round"
                   data-neighbor={feat.country}
                   onMouseEnter={() => setHoveredNeighbor(feat.country)}
