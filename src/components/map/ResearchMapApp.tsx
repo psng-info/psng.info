@@ -71,7 +71,7 @@ function ricoToPinLab(entry: RicoLabEntry): MapLab {
 function ResearchMapInner() {
   const c = useCopy();
 
-  const [version, setVersion] = useState<MapVersion>("lennert");
+  const [version, setVersion] = useState<MapVersion>("rico");
 
   // Lennert view state
   const [filters, setFilters] = useState<MapFilterState>(DEFAULT_FILTERS);
@@ -256,7 +256,7 @@ function ResearchMapInner() {
               aria-label={c.map.versions.label}
               className="grid h-10 grid-cols-2 rounded-xl border border-border bg-secondary p-1 sm:inline-flex"
             >
-              {(["lennert", "rico"] as MapVersion[]).map((ver) => {
+              {(["rico", "lennert"] as MapVersion[]).map((ver) => {
                 const active = version === ver;
                 const label = ver === "lennert" ? c.map.versions.lennert : c.map.versions.rico;
                 return (
@@ -278,11 +278,9 @@ function ResearchMapInner() {
             </div>
           </div>
 
-          {version === "rico" && (
-            <p className="font-heading text-xs text-muted-foreground">
-              {c.map.versions.ricoBanner}
-            </p>
-          )}
+          <p className="font-heading text-xs text-muted-foreground">
+            {version === "rico" ? c.map.versions.ricoBanner : c.map.versions.lennertBanner}
+          </p>
         </div>
 
         {version === "lennert" ? (
@@ -476,7 +474,8 @@ function ResearchMapInner() {
               <span className="font-semibold tabular-nums text-foreground">
                 {filtered.mapLabs.length}
               </span>{" "}
-              {c.map.summary.labs} ·{" "}
+              {c.map.versions.entriesCount} (
+              {filtered.mapLabs.filter((l) => l.country === "DE").length} DE) ·{" "}
               <span className="font-semibold tabular-nums text-foreground">
                 {studentReadyCount}
               </span>{" "}

@@ -457,6 +457,13 @@ export function LabPanel({
 
   return (
     <div className="rounded-2xl border border-border bg-card">
+      {/* Dataset summary header */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-5 py-3.5">
+        <span className="font-heading text-sm font-semibold text-foreground">
+          {c.map.versions.lennert} ({labs.length} {c.map.versions.entriesCount})
+        </span>
+      </div>
+
       {/* Segmented tabs */}
       <div
         role="tablist"

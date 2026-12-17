@@ -95,11 +95,42 @@ describe("researchMap dataset hygiene", () => {
 });
 
 describe("ResearchMapApp", () => {
-  it("renders DE labs only, supports zoom splitting, neighbor hover, filters, tabs, and detail view", async () => {
+  it("defaults to Rico on the left, switches to Lennert with mirrored summary/header, and supports zoom/filters/a11y", async () => {
     const { container } = render(<ResearchMapApp locale="de" />);
 
+    // Verify toggle order (Rico left, Lennert right) and Rico active by default
+    const versionGroup = screen.getByRole("group", { name: /Datensatz/i });
+    const toggleButtons = within(versionGroup).getAllByRole("button");
+    expect(toggleButtons.map((b) => b.textContent)).toEqual(["Rico", "Lennert"]);
+    expect(toggleButtons[0].getAttribute("aria-pressed")).toBe("true");
+    expect(toggleButtons[1].getAttribute("aria-pressed")).toBe("false");
+
+    expect(screen.getByText(/Rico \(22 Einträge\)/i)).toBeTruthy();
+    expect(screen.getByText(/Einträge \(15 DE, 7 CH\)/i)).toBeTruthy();
+    expect(screen.getByText(/Original-Tabelle von Rico/i)).toBeTruthy();
+    expect(screen.getByText(/Daniele Zullino/i)).toBeTruthy();
+
+    const ziRicoCard = screen.getByRole("button", {
+      name: /Zentralinsitut für Seelische Gesundheit/i,
+    });
+    fireEvent.click(ziRicoCard);
+    expect(
+      screen.getByText(/Website nennt offene Masterarbeiten, Stand prüfen/i),
+    ).toBeTruthy();
+    expect(
+      screen.getByText(/Persönliche E-Mail nur im internen Original-Sheet/i),
+    ).toBeTruthy();
+
+    const ricoAxe = await axe.run(container, {
+      rules: { "color-contrast": { enabled: false } },
+    });
+    expect(ricoAxe.violations).toEqual([]);
+
+    // Switch to Lennert and verify mirrored summary + panel header
+    fireEvent.click(within(versionGroup).getByRole("button", { name: /^Lennert$/i }));
+    expect(screen.getByText(/Lennert \(61 Einträge\)/i)).toBeTruthy();
+    expect(screen.getByText(/Einträge \(61 DE\)/i)).toBeTruthy();
     expect(screen.getByText(/Abteilung Molekulares Neuroimaging/i)).toBeTruthy();
-    expect(screen.queryByRole("button", { name: /DACH/i })).toBeNull();
 
     // Neighbor country hover reveals localized country names incl. France and Switzerland
     const francePath = container.querySelector('[data-neighbor="FR"]');
@@ -184,38 +215,9 @@ describe("ResearchMapApp", () => {
     fireEvent.click(within(tablist).getByRole("tab", { name: /Forschende/i }));
     expect(screen.getByText(/Gerhard Gründer/i)).toBeTruthy();
 
-    // Run axe accessibility check in Lennert mode
-    const results = await axe.run(container, {
+    const lennertAxe = await axe.run(container, {
       rules: { "color-contrast": { enabled: false } },
     });
-    expect(results.violations).toEqual([]);
-
-    // Switch toggle to Rico's verbatim OG dataset and verify CH + DE entries
-    const versionGroup = screen.getByRole("group", { name: /Datensatz/i });
-    fireEvent.click(within(versionGroup).getByRole("button", { name: /^Rico$/i }));
-
-    expect(screen.getByText(/Original-Tabelle von Rico/i)).toBeTruthy();
-    expect(screen.getByText(/Daniele Zullino/i)).toBeTruthy();
-
-    const ziRicoCard = screen.getByRole("button", {
-      name: /Zentralinsitut für Seelische Gesundheit/i,
-    });
-    fireEvent.click(ziRicoCard);
-    expect(
-      screen.getByText(/Website nennt offene Masterarbeiten, Stand prüfen/i),
-    ).toBeTruthy();
-    expect(
-      screen.getByText(/Persönliche E-Mail nur im internen Original-Sheet/i),
-    ).toBeTruthy();
-
-    const ricoAxe = await axe.run(container, {
-      rules: { "color-contrast": { enabled: false } },
-    });
-    expect(ricoAxe.violations).toEqual([]);
-
-    // Switch back to Lennert
-    fireEvent.click(within(versionGroup).getByRole("button", { name: /^Lennert$/i }));
-    expect(screen.getByRole("tablist")).toBeTruthy();
-    expect(screen.getAllByText(/Abteilung Molekulares Neuroimaging/i).length).toBeGreaterThan(0);
+    expect(lennertAxe.violations).toEqual([]);
   });
 });

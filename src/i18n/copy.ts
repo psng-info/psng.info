@@ -575,6 +575,8 @@ const de = {
       label: "Datensatz",
       lennert: "Lennert",
       rico: "Rico",
+      lennertBanner:
+        "Erweiterter DE-Datensatz von Lennert (Stand Dez. 2026, kuratiert + Publikationen & klinische Studien).",
       ricoBanner:
         "Original-Tabelle von Rico (Stand Dez. 2026, 22 Einträge: 15 DE, 7 CH, unverändert übernommen; persönliche E-Mails ausgeblendet).",
       searchPlaceholder: "In Ricos Tabelle suchen (Institut, Leitung, Stadt, Thema)...",
@@ -1311,6 +1313,8 @@ const en: Copy = {
       label: "Dataset",
       lennert: "Lennert",
       rico: "Rico",
+      lennertBanner:
+        "Extended DE dataset by Lennert (Dec 2026, curated + publications & clinical trials).",
       ricoBanner:
         "Rico's original PSNG sheet (Dec 2026, 22 entries: 15 DE, 7 CH, shown verbatim; personal emails omitted).",
       searchPlaceholder: "Search Rico's sheet (institution, lead, city, topic)...",
