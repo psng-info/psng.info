@@ -33,7 +33,7 @@ const CITY_DISPLAY_SHORT: Record<string, string> = {
 };
 
 const MIN_ZOOM = 1;
-const MAX_ZOOM = 14;
+const MAX_ZOOM = 10;
 
 interface CameraState {
   zoom: number;
@@ -82,10 +82,6 @@ interface RenderedNode {
   cityKeyValue: string;
   x: number;
   y: number;
-  /** Original centroid before spiderfy offset */
-  anchorX: number;
-  anchorY: number;
-  spiderfied: boolean;
   labs: MapLab[];
   hasTrials: boolean;
   hasStudentOpps: boolean;
@@ -122,13 +118,68 @@ export function GermanyDachMap({
   } | null>(null);
 
   const [camera, setCamera] = useState<CameraState>(DEFAULT_CAMERA);
+  const cameraRef = useRef<CameraState>(DEFAULT_CAMERA);
+  const animFrameRef = useRef<number | null>(null);
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
   const [focusedNodeId, setFocusedNodeId] = useState<string | null>(null);
   const [hoveredNeighbor, setHoveredNeighbor] = useState<GeoCountryCode | null>(null);
 
+  cameraRef.current = camera;
+
+  const stopAnimation = () => {
+    if (animFrameRef.current !== null && typeof cancelAnimationFrame === "function") {
+      cancelAnimationFrame(animFrameRef.current);
+      animFrameRef.current = null;
+    }
+  };
+
+  const animateCameraTo = (rawTarget: CameraState, durationMs: number) => {
+    stopAnimation();
+    const target = clampCamera(rawTarget.zoom, rawTarget.centerX, rawTarget.centerY);
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (
+      durationMs <= 0 ||
+      prefersReduced ||
+      typeof requestAnimationFrame !== "function"
+    ) {
+      setCamera(target);
+      return;
+    }
+
+    const start = cameraRef.current;
+    const startLogZ = Math.log(start.zoom);
+    const endLogZ = Math.log(target.zoom);
+    const t0 = performance.now();
+
+    const step = (now: number) => {
+      const progress = clamp((now - t0) / durationMs, 0, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const zoom = Math.exp(startLogZ + (endLogZ - startLogZ) * eased);
+      const centerX = start.centerX + (target.centerX - start.centerX) * eased;
+      const centerY = start.centerY + (target.centerY - start.centerY) * eased;
+      setCamera(clampCamera(zoom, centerX, centerY));
+
+      if (progress < 1) {
+        animFrameRef.current = requestAnimationFrame(step);
+      } else {
+        animFrameRef.current = null;
+        setCamera(target);
+      }
+    };
+
+    animFrameRef.current = requestAnimationFrame(step);
+  };
+
   useEffect(() => {
+    stopAnimation();
     setCamera(DEFAULT_CAMERA);
   }, [region]);
+
+  useEffect(() => () => stopAnimation(), []);
 
   const projector = useMemo(() => createProjector(region, 24), [region]);
 
@@ -161,9 +212,6 @@ export function GermanyDachMap({
       group: ProjectedLab[],
       x: number,
       y: number,
-      anchorX: number,
-      anchorY: number,
-      spiderfied: boolean,
     ): RenderedNode => {
       const groupLabs = group.map((g) => g.lab);
       return {
@@ -173,9 +221,6 @@ export function GermanyDachMap({
         cityKeyValue: cityKey(groupLabs[0].city, groupLabs[0].country),
         x,
         y,
-        anchorX,
-        anchorY,
-        spiderfied,
         labs: groupLabs,
         hasTrials: groupLabs.some((l) => l.trial_ids.length > 0),
         hasStudentOpps: groupLabs.some((l) => l.student_opportunities.available),
@@ -183,7 +228,7 @@ export function GermanyDachMap({
       };
     };
 
-    // At default Germany/DACH overview, group cleanly by city::country so every city forms a clean cluster
+    // At default overview, group cleanly by city::country so every city forms a clean cluster
     if (camera.zoom < 1.35) {
       const byCity = new Map<string, ProjectedLab[]>();
       for (const item of projected) {
@@ -198,7 +243,7 @@ export function GermanyDachMap({
           const cx = group.reduce((s, p) => s + p.x, 0) / group.length;
           const cy = group.reduce((s, p) => s + p.y, 0) / group.length;
           const id = group.length === 1 ? `lab:${group[0].lab.id}` : `city:${key}`;
-          return makeGroupNode(id, group, cx, cy, cx, cy, false);
+          return makeGroupNode(id, group, cx, cy);
         })
         .sort((a, b) => b.labs.length - a.labs.length);
     }
@@ -230,33 +275,21 @@ export function GermanyDachMap({
     const out: RenderedNode[] = [];
     for (const cl of clusters) {
       const sorted = [...cl.items].sort((a, b) => a.lab.id.localeCompare(b.lab.id));
-      // At deep zoom, spiderfy tightly co-located campus labs so every pin can be picked individually
-      if (sorted.length > 1 && camera.zoom >= 5.0) {
+      // At deep zoom, arrange tightly co-located campus labs in a clean ring without connector lines
+      if (sorted.length > 1 && camera.zoom >= 4.8) {
         const ringRadius = (sorted.length <= 4 ? 22 : 28) / camera.zoom;
         sorted.forEach((item, idx) => {
           const angle = (2 * Math.PI * idx) / sorted.length - Math.PI / 2;
           const sx = cl.cx + Math.cos(angle) * ringRadius;
           const sy = cl.cy + Math.sin(angle) * ringRadius;
-          out.push(
-            makeGroupNode(
-              `lab:${item.lab.id}`,
-              [item],
-              sx,
-              sy,
-              cl.cx,
-              cl.cy,
-              true,
-            ),
-          );
+          out.push(makeGroupNode(`lab:${item.lab.id}`, [item], sx, sy));
         });
       } else if (sorted.length === 1) {
         const only = sorted[0];
-        out.push(
-          makeGroupNode(`lab:${only.lab.id}`, sorted, only.x, only.y, only.x, only.y, false),
-        );
+        out.push(makeGroupNode(`lab:${only.lab.id}`, sorted, only.x, only.y));
       } else {
         const id = `cluster:${sorted.map((s) => s.lab.id).slice(0, 2).join("+")}:${sorted.length}`;
-        out.push(makeGroupNode(id, sorted, cl.cx, cl.cy, cl.cx, cl.cy, false));
+        out.push(makeGroupNode(id, sorted, cl.cx, cl.cy));
       }
     }
 
@@ -277,16 +310,33 @@ export function GermanyDachMap({
   const neighborNames = c.map.mapCanvas.countries as Record<GeoCountryCode, string>;
   const hoveredNeighborLabel = hoveredNeighbor ? neighborNames[hoveredNeighbor] : null;
 
-  const zoomBy = (factor: number, focusX = camera.centerX, focusY = camera.centerY) => {
-    setCamera((prev) => {
-      const nextZoom = clamp(prev.zoom * factor, MIN_ZOOM, MAX_ZOOM);
-      if (nextZoom <= 1.02) return DEFAULT_CAMERA;
-      // Keep focus point anchored proportionally under the cursor
-      const ratio = prev.zoom / nextZoom;
-      const nextCx = focusX + (prev.centerX - focusX) * ratio;
-      const nextCy = focusY + (prev.centerY - focusY) * ratio;
-      return clampCamera(nextZoom, nextCx, nextCy);
-    });
+  const computeZoomTarget = (
+    prev: CameraState,
+    factor: number,
+    focusX = prev.centerX,
+    focusY = prev.centerY,
+  ): CameraState => {
+    const nextZoom = clamp(prev.zoom * factor, MIN_ZOOM, MAX_ZOOM);
+    if (nextZoom <= 1.02) return DEFAULT_CAMERA;
+    const ratio = prev.zoom / nextZoom;
+    const nextCx = focusX + (prev.centerX - focusX) * ratio;
+    const nextCy = focusY + (prev.centerY - focusY) * ratio;
+    return clampCamera(nextZoom, nextCx, nextCy);
+  };
+
+  const zoomImmediate = (factor: number, focusX = camera.centerX, focusY = camera.centerY) => {
+    stopAnimation();
+    setCamera((prev) => computeZoomTarget(prev, factor, focusX, focusY));
+  };
+
+  const zoomSmooth = (
+    factor: number,
+    focusX = cameraRef.current.centerX,
+    focusY = cameraRef.current.centerY,
+    durationMs = 220,
+  ) => {
+    const target = computeZoomTarget(cameraRef.current, factor, focusX, focusY);
+    animateCameraTo(target, durationMs);
   };
 
   const handleNodeActivate = (node: RenderedNode) => {
@@ -297,7 +347,7 @@ export function GermanyDachMap({
       return;
     }
 
-    // Compute bounding box of labs in this bubble so zooming in splits them apart cleanly
+    // Two-stage bubble split: medium zoom into subbubbles when city labs are spread apart, deeper zoom for campus clusters
     let minX = Infinity;
     let maxX = -Infinity;
     let minY = Infinity;
@@ -310,16 +360,17 @@ export function GermanyDachMap({
       if (py > maxY) maxY = py;
     }
 
-    const spanX = Math.max(maxX - minX, 1);
-    const spanY = Math.max(maxY - minY, 1);
-    const fitZoom = Math.min((SVG_WIDTH * 0.45) / spanX, (SVG_HEIGHT * 0.45) / spanY);
-    const targetZoom = clamp(
-      Math.max(camera.zoom * 2.4, Math.min(fitZoom, 10), 6.2),
-      MIN_ZOOM,
-      MAX_ZOOM,
-    );
+    const span = Math.hypot(maxX - minX, maxY - minY);
+    const currentZoom = cameraRef.current.zoom;
+    const targetZoom =
+      span > 2.2 && currentZoom < 3.4
+        ? clamp(Math.max(currentZoom * 1.9, 3.6), MIN_ZOOM, 4.6)
+        : clamp(Math.max(currentZoom * 1.65, 5.2), MIN_ZOOM, 7.2);
 
-    setCamera(clampCamera(targetZoom, (minX + maxX) / 2, (minY + maxY) / 2));
+    animateCameraTo(
+      clampCamera(targetZoom, (minX + maxX) / 2, (minY + maxY) / 2),
+      420,
+    );
     onSelectCity(node.cityKeyValue);
   };
 
@@ -344,16 +395,19 @@ export function GermanyDachMap({
           if (!e.ctrlKey && !e.metaKey && camera.zoom <= 1.02) return;
           e.preventDefault();
           const [sx, sy] = clientToSvgPoint(e.clientX, e.clientY);
-          zoomBy(e.deltaY < 0 ? 1.25 : 0.8, sx, sy);
+          const clampedDelta = clamp(e.deltaY, -35, 35);
+          const factor = Math.exp(-clampedDelta * 0.0022);
+          zoomImmediate(factor, sx, sy);
         }}
         onDoubleClick={(e) => {
           if ((e.target as Element)?.closest("[data-map-pin='true']")) return;
           const [sx, sy] = clientToSvgPoint(e.clientX, e.clientY);
-          zoomBy(2, sx, sy);
+          zoomSmooth(1.35, sx, sy, 260);
         }}
         onPointerDown={(e) => {
           if (camera.zoom <= 1.02 || e.button !== 0) return;
           if ((e.target as Element)?.closest("button")) return;
+          stopAnimation();
           dragRef.current = {
             active: true,
             moved: false,
@@ -391,7 +445,7 @@ export function GermanyDachMap({
           <button
             type="button"
             aria-label={c.map.mapCanvas.zoomIn}
-            onClick={() => zoomBy(1.6)}
+            onClick={() => zoomSmooth(1.18)}
             disabled={camera.zoom >= MAX_ZOOM - 0.1}
             className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-secondary disabled:opacity-40"
           >
@@ -400,7 +454,7 @@ export function GermanyDachMap({
           <button
             type="button"
             aria-label={c.map.mapCanvas.zoomOut}
-            onClick={() => zoomBy(0.625)}
+            onClick={() => zoomSmooth(1 / 1.18)}
             disabled={camera.zoom <= MIN_ZOOM + 0.02}
             className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-secondary disabled:opacity-40"
           >
@@ -411,7 +465,7 @@ export function GermanyDachMap({
               type="button"
               aria-label={c.map.mapCanvas.zoomReset}
               onClick={() => {
-                setCamera(DEFAULT_CAMERA);
+                animateCameraTo(DEFAULT_CAMERA, 360);
                 onSelectCity(null);
               }}
               className="inline-flex h-8 w-8 items-center justify-center rounded-lg border-t border-border pt-1 text-primary transition-colors hover:bg-secondary"
@@ -469,24 +523,6 @@ export function GermanyDachMap({
                 onMouseEnter={() => setHoveredNeighbor(null)}
               />
             ))}
-          </g>
-
-          {/* Spiderfy stems behind pins when zoomed deep into same-campus labs */}
-          <g aria-hidden="true">
-            {nodes
-              .filter((n) => n.spiderfied)
-              .map((n) => (
-                <line
-                  key={`stem:${n.id}`}
-                  x1={n.anchorX}
-                  y1={n.anchorY}
-                  x2={n.x}
-                  y2={n.y}
-                  stroke="#B8A9AE"
-                  strokeWidth={1.1 * invZ}
-                  strokeDasharray={`${2 * invZ} ${2 * invZ}`}
-                />
-              ))}
           </g>
 
           {/* City bubbles / individual lab pins */}

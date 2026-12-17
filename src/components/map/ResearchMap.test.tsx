@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import axe from "axe-core";
 import { copy } from "@/i18n/copy";
 import rawDataset from "@/data/researchMap.json";
@@ -96,15 +96,20 @@ describe("ResearchMapApp", () => {
     expect(screen.getByText("Schweiz")).toBeTruthy();
     fireEvent.mouseLeave(chPath!);
 
-    // Clicking Freiburg cluster bubble zooms in and splits into individual lab pins incl. Prof. Auwärter
+    // Clicking Freiburg cluster bubble zooms in smoothly and splits into individual lab pins without connector lines
     const svgMap = screen.getByRole("group", { name: /Interaktive Karte/i });
     const freiburgBubble = within(svgMap).getByRole("button", { name: /Freiburg: 3 Einrichtungen/i });
     fireEvent.click(freiburgBubble);
 
-    const auwPin = within(svgMap).getByRole("button", {
-      name: /AG Prof\. Volker Auwärter.*Freiburg/i,
-    });
+    const auwPin = await waitFor(
+      () =>
+        within(svgMap).getByRole("button", {
+          name: /AG Prof\. Volker Auwärter.*Freiburg/i,
+        }),
+      { timeout: 2000 },
+    );
     expect(auwPin).toBeTruthy();
+    expect(svgMap.querySelectorAll("line")).toHaveLength(0);
     fireEvent.click(auwPin);
 
     expect(screen.getByRole("heading", { name: /AG Prof\. Volker Auwärter/i })).toBeTruthy();
@@ -114,7 +119,13 @@ describe("ResearchMapApp", () => {
     // Return to Freiburg list via back button, then reset zoom to restore cluster view
     fireEvent.click(screen.getByRole("button", { name: /Zurück zur Liste/i }));
     fireEvent.click(screen.getByRole("button", { name: /Ansicht zurücksetzen/i }));
-    expect(within(svgMap).getByRole("button", { name: /Freiburg: 3 Einrichtungen/i })).toBeTruthy();
+    await waitFor(
+      () =>
+        expect(
+          within(svgMap).getByRole("button", { name: /Freiburg: 3 Einrichtungen/i }),
+        ).toBeTruthy(),
+      { timeout: 2000 },
+    );
 
     // Toggle student opportunities on then off
     const studentBtn = screen.getByRole("button", {
