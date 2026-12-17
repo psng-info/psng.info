@@ -1,0 +1,29 @@
+title:
+  de: Lecture mit Dr. Lea Mertens
+  en: Lecture with Dr. Lea Mertens
+role: own
+category: lecture
+column: vortraege
+date: "2027-02-17"
+showWeekday: true
+startTime: "19:00"
+attendance: online
+location: Zoom
+speaker: Dr. Lea Mertens
+speakerType: gast
+speakerLinkedinUrl: https://www.linkedin.com/in/lea-mertens-78a889133/
+speakerBio:
+  de: Lea Mertens ist Psychologische Psychotherapeutin und wissenschaftliche Mitarbeiterin in der Abteilung Molekulares Neuroimaging am Zentralinstitut für Seelische Gesundheit (ZI) in Mannheim. Sie ist Mitautorin der EPIsoDE-Studie zu Psilocybin bei therapieresistenter Depression und forscht zu den psychologischen Wirkmechanismen psychedelischer Therapie.
+  en: Lea Mertens is a psychological psychotherapist and research associate in the Department of Molecular Neuroimaging at the Central Institute of Mental Health (CIMH) in Mannheim. She is a co-author of the EPIsoDE trial on psilocybin for treatment-resistant depression and studies the psychological mechanisms of psychedelic therapy.
+description:
+  de: Das Thema des Vortrags folgt.
+  en: The topic of the talk will be announced.
+furtherReading:
+  - text:
+      de: "ORCID: Publikationen von Lea Mertens"
+      en: "ORCID: publications by Lea Mertens"
+    url: https://orcid.org/0000-0003-4415-3941
+registrationUrl: whatsapp
+registrationLabel:
+  de: Zoom-Link via WhatsApp
+  en: Zoom link via WhatsApp
