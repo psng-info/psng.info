@@ -1,0 +1,93 @@
+---
+import { Info } from "lucide-react";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { ResearchMapApp } from "@/components/map/ResearchMapApp";
+import { copy } from "@/i18n/copy";
+import { localeTags, type Locale } from "@/i18n/locale";
+import { pathFor } from "@/i18n/routes";
+import { HOME_ANCHORS } from "@/lib/anchors";
+import { alternatesOf } from "@/lib/seo/alternates";
+import { absoluteUrl } from "@/lib/seo/site";
+import { ORG_ID } from "@/lib/seo/structuredData";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = copy[locale];
+const contactHref = `${pathFor("home", locale)}#${HOME_ANCHORS.contact}`;
+const pageUrl = absoluteUrl(pathFor("map", locale));
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  name: c.meta.map.title,
+  description: c.meta.map.description,
+  url: pageUrl,
+  inLanguage: localeTags[locale],
+  creator: { "@id": ORG_ID },
+  spatialCoverage: [
+    { "@type": "Country", name: "Germany" },
+    { "@type": "Country", name: "Switzerland" },
+  ],
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={c.meta.map.title}
+  description={c.meta.map.description}
+  alternates={alternatesOf("map")}
+  current="map"
+  jsonLd={jsonLd}
+>
+  <section class="pb-24 pt-32 md:pb-32 md:pt-40">
+    <div class="container mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mb-8 max-w-3xl">
+        <h1 class="mb-4 font-heading text-3xl font-bold text-foreground md:text-5xl">
+          {c.map.title}
+        </h1>
+        <p class="text-reading max-w-[68ch] text-base leading-relaxed text-foreground/80 md:text-lg">
+          {c.map.intro}
+        </p>
+
+        <div class="mt-5 flex items-start gap-3 rounded-xl border border-border bg-[hsl(var(--notice))] px-4 py-3 text-sm text-[hsl(var(--notice-foreground))]">
+          <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <p class="text-reading leading-relaxed">
+            {c.map.notice}{" "}
+            <a
+              href={contactHref}
+              class="font-heading font-semibold underline underline-offset-4 hover:no-underline"
+            >
+              {c.map.reportLinkLabel}
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <ResearchMapApp client:load locale={locale} />
+
+      <div class="mt-14 max-w-[68ch] border-t border-border pt-10">
+        <h2 class="mb-4 font-heading text-xl font-semibold text-foreground md:text-2xl">
+          {c.map.methodology.title}
+        </h2>
+        <div class="space-y-3">
+          {c.map.methodology.paragraphs.map((paragraph) => (
+            <p class="text-reading text-sm leading-relaxed text-foreground/80 md:text-base">
+              {paragraph}
+            </p>
+          ))}
+        </div>
+        <div class="mt-5">
+          <a
+            href={contactHref}
+            class="inline-flex min-h-11 items-center rounded-lg border border-border bg-card px-4 py-2 font-heading text-sm font-semibold text-primary transition-colors hover:bg-secondary"
+          >
+            {c.map.methodology.cta}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

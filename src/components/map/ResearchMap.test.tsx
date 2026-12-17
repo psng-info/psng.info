@@ -1,0 +1,137 @@
+import { describe, it, expect } from "vitest";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import axe from "axe-core";
+import { copy } from "@/i18n/copy";
+import rawDataset from "@/data/researchMap.json";
+import { applyMapFilters, DEFAULT_FILTERS } from "@/lib/map/filters";
+import type { ResearchMapDataset } from "@/lib/map/types";
+import { ResearchMapApp } from "./ResearchMapApp";
+
+const dataset = rawDataset as ResearchMapDataset;
+
+const ALLOWED_GENERIC_EMAILS = new Set([
+  "psychedelika-studien@zi-mannheim.de",
+  "info@circe-science.com",
+  "info@ovid-clinics.com",
+  "info@dgpft.de",
+  "info@leibniz-hki.de",
+  "psychiatrie@med.uni-jena.de",
+  "irm.tox@uniklinik-freiburg.de",
+  "sekr.pharmatox@medizin.uni-halle.de",
+]);
+
+describe("researchMap dataset hygiene", () => {
+  it("contains zero personal emails and zero em dashes", () => {
+    const serialized = JSON.stringify(dataset);
+    expect(serialized).not.toContain("—");
+
+    const foundEmails =
+      serialized.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) ?? [];
+    for (const email of foundEmails) {
+      expect(ALLOWED_GENERIC_EMAILS.has(email.toLowerCase()), email).toBe(true);
+    }
+  });
+
+  it("filters DE vs DACH and forensic toggle accurately", () => {
+    const deDefault = applyMapFilters(dataset, DEFAULT_FILTERS);
+    expect(deDefault.labs).toHaveLength(60);
+
+    const deWithForensic = applyMapFilters(dataset, {
+      ...DEFAULT_FILTERS,
+      includeForensic: true,
+    });
+    expect(deWithForensic.labs).toHaveLength(64);
+
+    const dachDefault = applyMapFilters(dataset, {
+      ...DEFAULT_FILTERS,
+      region: "DACH",
+    });
+    expect(dachDefault.labs).toHaveLength(67);
+
+    const dachAll = applyMapFilters(dataset, {
+      ...DEFAULT_FILTERS,
+      region: "DACH",
+      includeForensic: true,
+    });
+    expect(dachAll.labs).toHaveLength(71);
+  });
+
+  it("has DE and EN copy labels for all facet keys present in the dataset", () => {
+    for (const locale of ["de", "en"] as const) {
+      const filtersCopy = copy[locale].map.filters;
+      for (const lab of dataset.labs) {
+        for (const d of lab.disciplines) {
+          expect(
+            (filtersCopy.disciplines as Record<string, string>)[d],
+            `${locale}.disciplines.${d}`,
+          ).toBeTruthy();
+        }
+        expect(
+          (filtersCopy.entityTypes as Record<string, string>)[lab.entity_type],
+          `${locale}.entityTypes.${lab.entity_type}`,
+        ).toBeTruthy();
+        for (const st of lab.student_opportunities.types) {
+          if (st === "unknown") continue;
+          expect(
+            (filtersCopy.studentTypes as Record<string, string>)[st],
+            `${locale}.studentTypes.${st}`,
+          ).toBeTruthy();
+        }
+      }
+    }
+  });
+});
+
+describe("ResearchMapApp", () => {
+  it("renders default DE labs, supports filters, tabs, and detail view without accessibility violations", async () => {
+    const { container } = render(<ResearchMapApp locale="de" />);
+
+    expect(screen.getByText(/Abteilung Molekulares Neuroimaging/i)).toBeTruthy();
+
+    // Toggle student opportunities on then off
+    const studentBtn = screen.getByRole("button", {
+      name: /Für Studierende/i,
+    });
+    fireEvent.click(studentBtn);
+    expect(studentBtn.getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(studentBtn);
+    expect(studentBtn.getAttribute("aria-pressed")).toBe("false");
+
+    // Toggle DACH region and find Basel Liechti Lab
+    fireEvent.click(screen.getByRole("button", { name: /DACH/i }));
+    const searchInput = screen.getByRole("searchbox");
+    fireEvent.change(searchInput, { target: { value: "Liechti" } });
+    expect(screen.getByText(/Liechti Lab/i)).toBeTruthy();
+
+    // Verify no 'unknown' leaked into student format dropdown
+    const studentSelect = screen.getByLabelText(/Alle Formate/i);
+    expect(within(studentSelect).queryByText("unknown")).toBeNull();
+
+    // Reset filters and open ZI Mannheim detail view
+    fireEvent.click(screen.getByRole("button", { name: /Filter zurücksetzen/i }));
+    const ziButton = screen
+      .getByRole("button", { name: /Abteilung Molekulares Neuroimaging/i });
+    fireEvent.click(ziButton);
+
+    expect(screen.getByRole("heading", { name: /Abteilung Molekulares Neuroimaging/i })).toBeTruthy();
+    expect(screen.getByText(/Möglichkeiten für Studierende/i)).toBeTruthy();
+
+    // Return to list and switch tabs
+    fireEvent.click(screen.getByRole("button", { name: /Zurück zur Liste/i }));
+    const tablist = screen.getByRole("tablist");
+    fireEvent.click(within(tablist).getByRole("tab", { name: /Studien/i }));
+    expect(screen.getByText(/NCT04670081/i)).toBeTruthy();
+
+    fireEvent.click(within(tablist).getByRole("tab", { name: /Publikationen/i }));
+    expect(screen.getAllByRole("link", { name: /DOI/i }).length).toBeGreaterThan(0);
+
+    fireEvent.click(within(tablist).getByRole("tab", { name: /Forschende/i }));
+    expect(screen.getByText(/Gerhard Gründer/i)).toBeTruthy();
+
+    // Run axe accessibility check
+    const results = await axe.run(container, {
+      rules: { "color-contrast": { enabled: false } },
+    });
+    expect(results.violations).toEqual([]);
+  });
+});

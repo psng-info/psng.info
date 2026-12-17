@@ -15,6 +15,7 @@ import { DEFAULT_LOCALE, type Locale, localeFromPath } from "./locale";
 export type RouteKey =
   | "home"
   | "events"
+  | "map"
   | "about"
   | "guide"
   | "codeOfConduct"
@@ -39,6 +40,11 @@ export const routes: Record<RouteKey, RouteDefinition> = {
     path: { de: "/events", en: "/en/events" },
     priority: "0.9",
     changefreq: "weekly",
+  },
+  map: {
+    path: { de: "/karte", en: "/en/map" },
+    priority: "0.8",
+    changefreq: "monthly",
   },
   about: {
     path: { de: "/ueber-uns", en: "/en/about" },

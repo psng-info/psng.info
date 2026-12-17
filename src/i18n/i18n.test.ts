@@ -119,6 +119,8 @@ describe("routes", () => {
   it("switches to the same page, not to the homepage", () => {
     expect(switchLocalePath("/leitfaden", "en")).toBe("/en/guide");
     expect(switchLocalePath("/en/guide", "de")).toBe("/leitfaden");
+    expect(switchLocalePath("/karte", "en")).toBe("/en/map");
+    expect(switchLocalePath("/en/map", "de")).toBe("/karte");
     expect(switchLocalePath("/", "en")).toBe("/en");
     expect(switchLocalePath("/en", "de")).toBe("/");
   });

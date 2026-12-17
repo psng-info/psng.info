@@ -10,7 +10,7 @@ import { HOME_ANCHORS } from "@/lib/anchors";
 
 const MOBILE_MENU_ID = "mobile-nav";
 
-export type NavSection = "events" | "about" | "guide";
+export type NavSection = "events" | "map" | "about" | "guide";
 
 interface Props {
   /** Dieselbe Seite in jeder Sprache – die Astro-Seite kennt sie, die Navigation nicht. */
@@ -95,6 +95,7 @@ function SiteNav({ switchTo, current }: Props) {
 
   const links: { key: string; label: string; href: string; section?: NavSection; external?: boolean }[] = [
     { key: "events", label: c.lab.nav.events, href: pathFor("events", locale), section: "events" },
+    { key: "map", label: c.lab.nav.map, href: pathFor("map", locale), section: "map" },
     { key: "groups", label: c.lab.nav.groups, href: `${home}#${HOME_ANCHORS.groups}` },
     { key: "guide", label: c.lab.nav.guide, href: pathFor("guide", locale), section: "guide" },
     { key: "about", label: c.lab.nav.about, href: pathFor("about", locale), section: "about" },
