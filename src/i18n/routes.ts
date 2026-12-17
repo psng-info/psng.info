@@ -28,6 +28,8 @@ export interface RouteDefinition {
   /** Gewichtung in der sitemap.xml. */
   priority: string;
   changefreq: "weekly" | "monthly" | "yearly";
+  /** Ungelistet: existiert per URL, steht aber weder in Navi/Footer noch in der Sitemap. */
+  unlisted?: boolean;
 }
 
 export const routes: Record<RouteKey, RouteDefinition> = {
@@ -45,6 +47,7 @@ export const routes: Record<RouteKey, RouteDefinition> = {
     path: { de: "/karte", en: "/en/map" },
     priority: "0.8",
     changefreq: "monthly",
+    unlisted: true,
   },
   about: {
     path: { de: "/ueber-uns", en: "/en/about" },

@@ -395,7 +395,6 @@ const de = {
     imprint: "Impressum",
     privacy: "Datenschutz",
     guide: "Leitfaden",
-    map: "Forschungskarte",
     codeOfConduct: "Code of Conduct",
     rights:
       "Psychedelic Student Network Germany (PSNG). Alle Rechte vorbehalten.",
@@ -431,7 +430,6 @@ const de = {
     title: "PSNG – Vorschau",
     nav: {
       events: "Events",
-      map: "Karte",
       groups: "Hochschulgruppen",
       guide: "Leitfaden",
       about: "Über uns",
@@ -1112,7 +1110,6 @@ const en: Copy = {
     imprint: "Imprint",
     privacy: "Privacy",
     guide: "Guide",
-    map: "Research map",
     codeOfConduct: "Code of Conduct",
     rights: "Psychedelic Student Network Germany (PSNG). All rights reserved.",
     thanks: "With thanks to David Frank in Basel.",
@@ -1141,7 +1138,6 @@ const en: Copy = {
     title: "PSNG – preview",
     nav: {
       events: "Events",
-      map: "Map",
       groups: "University groups",
       guide: "Guide",
       about: "About",

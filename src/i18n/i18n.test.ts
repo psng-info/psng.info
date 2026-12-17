@@ -149,11 +149,14 @@ describe("sitemap.xml", () => {
   const xml = sitemapXml(indexablePages(testEvents));
   const listed = [...xml.matchAll(/<loc>https:\/\/psng\.info([^<]*)<\/loc>/g)].map((m) => m[1]);
 
-  it("lists every page in every language it exists in", () => {
+  it("lists every indexable page in every language it exists in", () => {
     const expected = routeKeys
+      .filter((key) => !routes[key].unlisted)
       .flatMap((key) => locales.map((l) => routes[key].path[l]))
       .filter((p): p is string => p !== null);
     for (const path of expected) expect(listed, path).toContain(path);
+    expect(listed).not.toContain("/karte");
+    expect(listed).not.toContain("/en/map");
   });
 
   it("lists every event page, the English one only when translated", () => {
@@ -168,8 +171,9 @@ describe("sitemap.xml", () => {
     for (const e of testEvents.filter((x) => !hasPage(x))) expect(listed).not.toContain(`/events/${e.slug}`);
   });
 
-  it("gives every translated page its hreflang pair", () => {
+  it("gives every translated indexable page its hreflang pair", () => {
     for (const key of routeKeys) {
+      if (routes[key].unlisted) continue;
       const alternates = alternatesFor(key);
       if (alternates.length < 2) continue;
       for (const alt of alternates) {
